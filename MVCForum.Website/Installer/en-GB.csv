@@ -402,4 +402,9 @@ Topic.TitleFallBack,Discussion Topic
 Topic.UnSubscribe,UnFollow
 Topic.Views,Views
 Topic.Votes,Votes
+Error.UnableToBanMember,Unable to ban this member
+Error.UnableToUnBanMember,Unable to remove the ban from this member
+Errors.Generic,Sorry, an error occurred
+Members.UnSuccessfulSrub,Unable to remove this member's content
+Post.IsTrustedUser,Trusted
 Twitter.Error.EnabledButNotAddedKeys,You have enabled social logins but not added the Twitter id and secret key in the forum.config

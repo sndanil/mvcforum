@@ -90,7 +90,7 @@ Ajax.PleaseWait,Пожалуйста, подождите...
 Members.Profile.Badges,Значки
 Members.EditProfile,Редактировать профиль
 Buttons.Save,Сохранить
-Buttons.Continue,Continue
+Buttons.Continue,Продолжить
 Members.EditMember,Редактировать
 Leaderboard.ThisWeeksStars,Лучшие за неделю
 Leaderboard.ThisYearsStars,Лучшие за год
@@ -356,8 +356,8 @@ Members.ResetPassword.InvalidToken,Похоже Вы перешли по нед�
 Members.ResetPassword.Error,Ошибка при сбросе пароля. Попробуйте еще раз.
 Tasks.MarkAsSolutionReminderJob.EmailBody,Ваша тема {0} на {1} получила {2} ответов, но ни один не отмечен как решение. Пожалуйста, проверье ответы и отметьте один из них как решение, если он Вам подходит.
 Tasks.MarkAsSolutionReminderJob.Subject,Ваше сообщение на {0}
-Post.MemberIsOnline,online
-PM.MemberIsOnline,online
+Post.MemberIsOnline,в сети
+PM.MemberIsOnline,в сети
 Topic.Label.PollCloseAfterDays,Закрыть опрос после указанного количества дней? Поставьте 0, чтобы отключить автоматическое закрытие
 Topic.PollClosed,Закрыто
 Post.OthersLiked,и {0} других
@@ -380,7 +380,7 @@ PM.Blocked,Заблокирован
 PM.BlockedMessage,Невозможно отправить сообщение
 PM.ShowMore,Показать больше сообщений
 PM.ShowMoreLoading,Загрузка...
-Members.LogonMicrosoftButton,Войсти с учетной записью Microsoft
+Members.LogonMicrosoftButton,Войти с учетной записью Microsoft
 Search.Results,Результатов найдено
 Post.Move.Label.Topic,Тема
 Post.Move.Label.NewTopicTitle,Новая тема
@@ -402,4 +402,9 @@ Moderate.Posts,Сообщение
 Moderate.NavText,Темы/сообщения, ожидающие проверку
 Post.Trusted,Надежный
 Post.TrustedUser,Надежный пользователь
-Spam.FloodTestFailed,You are posting too quickly
+Error.UnableToBanMember,Не удалось заблокировать пользователя
+Error.UnableToUnBanMember,Не удалось снять блокировку с пользователя
+Errors.Generic,Извините, произошла ошибка
+Members.UnSuccessfulSrub,Не удалось очистить данные пользователя
+Post.IsTrustedUser,Надежный
+Spam.FloodTestFailed,Вы отправляете сообщения слишком быстро
