@@ -1,7 +1,7 @@
 ﻿namespace MvcForum.Core.Interfaces
 {
     using System;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Threading.Tasks;
     using Models.Activity;
     using Models.Entities;

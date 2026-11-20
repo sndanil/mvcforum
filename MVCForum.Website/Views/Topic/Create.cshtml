@@ -7,13 +7,9 @@
 
 @section Header
 {
-    @(
- Bundle.JavaScript()
-            .Add("~/Scripts/jquery.tagsinput.min.js")
-            .Add("~/Scripts/tags.js")
-            .Add("~/Scripts/createtopic.js")
-            .MvcRender("~/scripts/cache/topic-combined_#.js")
-    )
+    <script src="/Scripts/jquery.tagsinput.min.js"></script>
+    <script src="/Scripts/tags.js"></script>
+    <script src="/Scripts/createtopic.js"></script>
     <script type="text/javascript">
         counter = @(Model.PollAnswers != null ? Model.PollAnswers.Count : 0);
     </script>

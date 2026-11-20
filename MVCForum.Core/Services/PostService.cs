@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.IO;
     using System.Linq;
     using System.Threading.Tasks;
@@ -91,6 +91,7 @@
             return _context.Post
                             .Include(x => x.Topic.Category)
                             .Include(x => x.User)
+                            .Include(x => x.Files).ThenInclude(f => f.MembershipUser)
                             .FirstOrDefault(x => x.Topic.Id == topicId && x.IsTopicStarter);
         }
 
@@ -188,7 +189,7 @@
                    .Include(x => x.Topic.LastPost.User)
                    .Include(x => x.Topic.Category)
                    .Include(x => x.User)
-                   .Include(x => x.Favourites.Select(f => f.Member))
+                   .Include(x => x.Favourites).ThenInclude(f => f.Member)
                    .Where(x => x.User.Id == postsByMemberId && x.Favourites.Count(c => c.Member.Id != postsByMemberId) >= minAmountOfFavourites);
 
         }
@@ -200,7 +201,7 @@
                         .Include(x => x.Topic.LastPost.User)
                         .Include(x => x.Topic.Category)
                         .Include(x => x.User)
-                        .Include(x => x.Favourites.Select(f => f.Member))
+                        .Include(x => x.Favourites).ThenInclude(f => f.Member)
                         .Where(x => x.User.Id == postsByMemberId && x.Favourites.Any(c => c.Member.Id != postsByMemberId));
 
 
@@ -271,6 +272,7 @@
             var results = _context.Post
                                   .Include(x => x.User)
                                   .Include(x => x.Topic)
+                                  .Include(x => x.Files).ThenInclude(f => f.MembershipUser)
                                   .Where(x => x.Topic.Id == topicId && !x.IsTopicStarter && x.Pending != true);
 
             // Sort what order the posts are sorted in

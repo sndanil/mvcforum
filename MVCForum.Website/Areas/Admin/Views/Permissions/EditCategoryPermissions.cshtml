@@ -87,14 +87,13 @@
         <p>If you tick this, users will not be able to access or see the Category - Also they won't be able to see any posts, topics or tags that were created in it either (Private Categories).</p>
     </div>
 </div>
-@helper DisableCheckBox(string permissionName, string roleName)
+@functions {
+    string DisableCheckBox(string permissionName, string roleName)
     {
         if (roleName == Constants.GuestRoleName && permissionName != ForumConfiguration.Instance.PermissionDenyAccess)
         {
-            <text>disabled</text>
+            return "disabled";
         }
-        else
-        {
-            <text></text>
-        }
+        return string.Empty;
+    }
 }

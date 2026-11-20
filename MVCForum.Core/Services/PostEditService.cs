@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Interfaces;
@@ -83,7 +83,7 @@
             // Check it's not empty and the data is not the same
             if (!isEmpty && !isTheSame)
             {
-                return _context.PostEdit.Add(entity);
+                return _context.PostEdit.Add(entity).Entity;
             }
             return entity;
         }

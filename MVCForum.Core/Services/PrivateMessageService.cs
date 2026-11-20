@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -64,7 +64,7 @@
 
             if (!e.Cancel)
             {
-                message = _context.PrivateMessage.Add(message);
+                message = _context.PrivateMessage.Add(message).Entity;
 
                 // We create a sent message that sits in the users sent folder, this is 
                 // so that if the receiver deletes the message - The sender still has a record of it.
@@ -103,23 +103,29 @@
         public async Task<PaginatedList<PrivateMessageListItem>> GetUsersPrivateMessages(int pageIndex, int pageSize,
             MembershipUser user)
         {
-            var query = _context.PrivateMessage
+            var rows = await _context.PrivateMessage
                 .AsNoTracking()
                 .Include(x => x.UserFrom)
                 .Include(x => x.UserTo)
-                .Where(x => x.UserTo.Id == user.Id && x.IsSentMessage != true ||
-                            x.UserFrom.Id == user.Id && x.IsSentMessage == true)
+                .Where(x => (x.UserTo.Id == user.Id && x.IsSentMessage != true) ||
+                            (x.UserFrom.Id == user.Id && x.IsSentMessage == true))
+                .ToListAsync();
+
+            var grouped = rows
                 .Select(x => new PrivateMessageListItem
                 {
                     Date = x.DateSent,
                     User = x.IsSentMessage == true ? x.UserTo : x.UserFrom,
                     HasUnreadMessages = x.IsSentMessage != true && x.UserFrom.Id != user.Id && x.IsRead == false
                 })
+                .Where(x => x.User != null)
                 .GroupBy(x => x.User.Id)
-                .Select(x => x.OrderByDescending(d => d.Date).FirstOrDefault())
-                .OrderByDescending(x => x.Date);
+                .Select(x => x.OrderByDescending(d => d.Date).First())
+                .OrderByDescending(x => x.Date)
+                .ToList();
 
-            return await PaginatedList<PrivateMessageListItem>.CreateAsync(query.AsNoTracking(), pageIndex, pageSize);
+            var page = grouped.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
+            return new PaginatedList<PrivateMessageListItem>(page, grouped.Count, pageIndex, pageSize);
         }
 
         public async Task<PaginatedList<PrivateMessage>> GetUsersPrivateMessages(int pageIndex, int pageSize,

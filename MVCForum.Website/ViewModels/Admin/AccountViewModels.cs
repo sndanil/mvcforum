@@ -1,9 +1,11 @@
-﻿namespace MvcForum.Web.ViewModels.Admin
+namespace MvcForum.Web.ViewModels.Admin
 {
     using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core.Constants;
     using Core.Models.Entities;
 

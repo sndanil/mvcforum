@@ -34,7 +34,7 @@
         public Block Add(Block block)
         {
             block.Date = DateTime.UtcNow;
-            return _context.Block.Add(block);
+            return _context.Block.Add(block).Entity;
         }
 
         public void Delete(Block block)

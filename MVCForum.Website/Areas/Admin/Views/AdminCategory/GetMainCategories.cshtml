@@ -26,24 +26,28 @@
     </div>
 </div>
 
-
-
-@helper GetSubCategories(Category cat)
-{
-    var subCategories = Model.Categories.Where(x => x.ParentCategory != null && x.ParentCategory.Id == cat.Id).ToList();
-    if (subCategories.Any())
+@functions {
+    Microsoft.AspNetCore.Html.IHtmlContent GetSubCategories(Category cat)
     {
-        <ul>
-            @foreach (var subCat in subCategories)
-            {
-                <li>
-                    <a href="@Url.Action("EditCategory", new { id = subCat.Id })">
-                        @Html.Raw(subCat.Name)
-                    </a>
-                    @GetSubCategories(subCat)
-                </li>
-            }
-        </ul>
+        var subCategories = Model.Categories.Where(x => x.ParentCategory != null && x.ParentCategory.Id == cat.Id).ToList();
+        if (!subCategories.Any())
+        {
+            return Microsoft.AspNetCore.Html.HtmlString.Empty;
+        }
+        var builder = new Microsoft.AspNetCore.Html.HtmlContentBuilder();
+        builder.AppendHtml("<ul>");
+        foreach (var subCat in subCategories)
+        {
+            builder.AppendHtml("<li><a href=\"");
+            builder.Append(Url.Action("EditCategory", new { id = subCat.Id }));
+            builder.AppendHtml("\">");
+            builder.AppendHtml(subCat.Name);
+            builder.AppendHtml("</a>");
+            builder.AppendHtml(GetSubCategories(subCat));
+            builder.AppendHtml("</li>");
+        }
+        builder.AppendHtml("</ul>");
+        return builder;
     }
 }
 

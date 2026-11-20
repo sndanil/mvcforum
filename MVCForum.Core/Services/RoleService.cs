@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -66,9 +66,9 @@
             if (removeTracking)
             {
                 return _context.MembershipRole
-                    .Include(x => x.CategoryPermissionForRoles.Select(p => p.Permission))
-                    .Include(x => x.CategoryPermissionForRoles.Select(p => p.Category))
-                    .Include(x => x.GlobalPermissionForRole.Select(p => p.Permission))
+                    .Include(x => x.CategoryPermissionForRoles).ThenInclude(p => p.Permission)
+                    .Include(x => x.CategoryPermissionForRoles).ThenInclude(p => p.Category)
+                    .Include(x => x.GlobalPermissionForRole).ThenInclude(p => p.Permission)
                     .AsNoTracking()
                     .FirstOrDefault(y => y.RoleName == roleName);
             }
@@ -103,7 +103,7 @@
         {
             role.RoleName = StringUtils.SafePlainText(role.RoleName);
             var membershipRole = GetRole(role.RoleName);
-            return membershipRole ?? _context.MembershipRole.Add(role);
+            return membershipRole ?? _context.MembershipRole.Add(role).Entity;
         }
 
         /// <summary>

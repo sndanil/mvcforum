@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -35,7 +35,7 @@
 
         public GlobalPermissionForRole Add(GlobalPermissionForRole permissionForRole)
         {
-            return _context.GlobalPermissionForRole.Add(permissionForRole);
+            return _context.GlobalPermissionForRole.Add(permissionForRole).Entity;
         }
 
         public void Delete(GlobalPermissionForRole permissionForRole)

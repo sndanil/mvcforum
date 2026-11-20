@@ -1,7 +1,7 @@
 ﻿@model MvcForum.Web.ViewModels.PrivateMessage.CreatePrivateMessageViewModel
 
 <div id="createpostholder">
-    @using (Ajax.BeginForm("Create", "PrivateMessage", null, new AjaxOptions
+    @using (Html.AjaxBeginForm("Create", "PrivateMessage", null, new AjaxOptions
         {
             HttpMethod = "POST",
             LoadingElementId = "createpostwait",

@@ -3,6 +3,7 @@
     using System;
     using System.Text.RegularExpressions;
     using System.Web;
+    using Microsoft.AspNetCore.Http;
 
     public static class MobileExtensions
     {
@@ -10,6 +11,12 @@
         {
             return c.Request.UserAgent != null &&
                    c.Request.UserAgent.IndexOf(agentToFind, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        public static bool IsMobileDevice(this Microsoft.AspNetCore.Http.HttpContext c)
+        {
+            var agent = c?.Request?.Headers.UserAgent.ToString();
+            return !string.IsNullOrEmpty(agent) && agent.IndexOf("Mobile", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public static bool IsMobileDevice(this HttpContextBase c)

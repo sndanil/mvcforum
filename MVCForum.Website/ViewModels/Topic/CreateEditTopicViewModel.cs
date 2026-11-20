@@ -1,10 +1,12 @@
-﻿namespace MvcForum.Web.ViewModels.Topic
+namespace MvcForum.Web.ViewModels.Topic
 {
     using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Web;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Application;
     using Core.Constants;
     using Core.Models.Entities;

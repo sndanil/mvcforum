@@ -1,20 +1,20 @@
-﻿namespace MvcForum.Web.Application.ActionFilterAttributes
+namespace MvcForum.Web.Application.ActionFilterAttributes
 {
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
 
     public class NoSlash : ActionFilterAttribute
     {
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             base.OnActionExecuting(filterContext);
-            if (filterContext.HttpContext.Request.Url != null)
+            var request = filterContext.HttpContext.Request;
+            var originalUrl = $"{request.Scheme}://{request.Host}{request.PathBase}{request.Path}{request.QueryString}";
+            var newUrl = originalUrl.TrimEnd('/');
+            if (originalUrl.Length != newUrl.Length && request.Path.Value != "/")
             {
-                var originalUrl = filterContext.HttpContext.Request.Url.ToString();
-                var newUrl = originalUrl.TrimEnd('/');
-                if (originalUrl.Length != newUrl.Length)
-                {
-                    filterContext.HttpContext.Response.Redirect(newUrl);
-                }
+                filterContext.HttpContext.Response.Redirect(newUrl);
             }
         }
 

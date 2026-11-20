@@ -5,7 +5,6 @@
     using System.Linq;
     using Interfaces.Services;
     using Ioc;
-    using Unity;
 
     public class ForumConfiguration
     {
@@ -26,17 +25,6 @@
 
         // This is just the initial standard role
         public string StandardMembers => GetConfig("StandardMembers");
-
-        /// <summary>
-        ///     Social Login Keys
-        /// </summary>
-        public string FacebookAppId => GetConfig("FacebookAppId");
-
-        public string FacebookAppSecret => GetConfig("FacebookAppSecret");
-        public string MicrosoftAppId => GetConfig("MicrosoftAppId");
-        public string MicrosoftAppSecret => GetConfig("MicrosoftAppSecret");
-        public string GooglePlusAppId => GetConfig("GooglePlusAppId");
-        public string GooglePlusAppSecret => GetConfig("GooglePlusAppSecret");
 
         /// <summary>
         ///     File Upload Settings

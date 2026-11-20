@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Text;
     using System.Threading.Tasks;
@@ -85,7 +85,7 @@
         /// <inheritdoc />
         public CategoryNotification Add(CategoryNotification category)
         {
-            return _context.CategoryNotification.Add(category);
+            return _context.CategoryNotification.Add(category).Entity;
         }
 
         #endregion
@@ -143,7 +143,7 @@
         /// <inheritdoc />
         public TagNotification Add(TagNotification tagNotification)
         {
-            return _context.TagNotification.Add(tagNotification);
+            return _context.TagNotification.Add(tagNotification).Entity;
         }
 
         #endregion
@@ -189,7 +189,7 @@
         /// <inheritdoc />
         public TopicNotification Add(TopicNotification topicNotification)
         {
-            return _context.TopicNotification.Add(topicNotification);
+            return _context.TopicNotification.Add(topicNotification).Entity;
         }
 
         /// <inheritdoc />

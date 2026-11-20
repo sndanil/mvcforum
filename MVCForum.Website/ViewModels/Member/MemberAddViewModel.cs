@@ -4,7 +4,6 @@
     using System.ComponentModel.DataAnnotations;
     using Application;
     using Core.Models.Entities;
-    using Core.Models.Enums;
 
     public class MemberAddViewModel
     {
@@ -44,8 +43,5 @@
         public IList<MembershipRole> AllRoles { get; set; }
         public string SpamAnswer { get; set; }
         public string ReturnUrl { get; set; }
-        public string SocialProfileImageUrl { get; set; }
-        public string UserAccessToken { get; set; }
-        public LoginType LoginType { get; set; }
     }
 }

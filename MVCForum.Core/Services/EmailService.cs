@@ -10,7 +10,6 @@
     using System.Threading.Tasks;
     using System.Web;
     using System.Web.Hosting;
-    using System.Web.Mvc;
     using Constants;
     using ExtensionMethods;
     using Hangfire;
@@ -168,8 +167,7 @@
 
                     // SEND AUTHORISATION EMAIL
                     var sb = new StringBuilder();
-                    var requestContext = HttpContext.Current.Request.RequestContext;
-                    var actionUrl = new UrlHelper(requestContext).Action("EmailConfirmation", "Members", new {id = userToSave.Id, key = registrationGuid});
+                    var actionUrl = $"/members/emailconfirmation/{userToSave.Id}?key={registrationGuid}";
                     var confirmationLink = string.Concat(StringUtils.ReturnCurrentDomain(), actionUrl);
 
                     sb.AppendFormat("<p>{0}</p>", string.Format(

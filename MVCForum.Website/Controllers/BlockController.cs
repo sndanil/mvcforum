@@ -1,8 +1,10 @@
-﻿namespace MvcForum.Web.Controllers
+namespace MvcForum.Web.Controllers
 {
     using System;
     using System.Linq;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core.Interfaces;
     using Core.Interfaces.Services;
     using Core.Models.Entities;

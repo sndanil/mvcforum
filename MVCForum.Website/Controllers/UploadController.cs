@@ -1,10 +1,12 @@
-﻿namespace MvcForum.Web.Controllers
+namespace MvcForum.Web.Controllers
 {
     using System;
     using System.IO;
     using System.Linq;
     using System.Web.Hosting;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core;
     using Core.Constants;
     using Core.ExtensionMethods;

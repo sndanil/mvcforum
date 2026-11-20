@@ -1,9 +1,10 @@
 ﻿namespace MvcForum.Core.ExtensionMethods
 {
     using System;
-    using System.Drawing;
+    using System.IO;
     using System.Net;
     using System.Text;
+    using SixLabors.ImageSharp;
     using Utilities;
 
     public static class StringExtensionMethods
@@ -23,7 +24,12 @@
                 {
                     if (stream != null)
                     {
-                        return Image.FromStream(stream);
+                        using (var buffer = new MemoryStream())
+                        {
+                            stream.CopyTo(buffer);
+                            buffer.Position = 0;
+                            return Image.Load(buffer);
+                        }
                     }
                 }
             }

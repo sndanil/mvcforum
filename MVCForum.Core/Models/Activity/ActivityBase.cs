@@ -17,7 +17,7 @@
         protected const string Separator = @",";
         protected const string RegexNameValue = @"^([^=]+)=([^=]+)$";
 
-        public Activity ActivityMapped { get; set; }
+        public virtual Activity ActivityMapped { get; set; }
 
         /// <summary>
         /// Turn the unprocessed data into keyed name-value pairs

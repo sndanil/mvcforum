@@ -12,8 +12,8 @@
         }
 
         public Guid Id { get; set; }
-        public MembershipUser Blocker { get; set; }
-        public MembershipUser Blocked { get; set; }
+        public virtual MembershipUser Blocker { get; set; }
+        public virtual MembershipUser Blocked { get; set; }
         public DateTime Date { get; set; }
     }
 }

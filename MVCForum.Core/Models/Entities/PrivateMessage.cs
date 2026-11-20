@@ -21,7 +21,7 @@
 
     public partial class PrivateMessageListItem
     {
-        public MembershipUser User { get; set; }
+        public virtual MembershipUser User { get; set; }
         public DateTime Date { get; set; }
         public bool HasUnreadMessages { get; set; }
     }

@@ -1,8 +1,10 @@
-﻿namespace MvcForum.Web.ViewModels.PrivateMessage
+namespace MvcForum.Web.ViewModels.PrivateMessage
 {
     using System;
     using System.ComponentModel.DataAnnotations;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Application;
     using Core.Constants;
 

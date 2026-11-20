@@ -9,11 +9,7 @@
 }
 
 @section Header {
-        @(
-        Bundle.JavaScript()
-            .Add("~/Scripts/leaderboard.js")            
-            .MvcRender("~/scripts/cache/leaderboard-combined_#.js")
-    )
+    <script src="/Scripts/leaderboard.js"></script>
 }
 
 <div class="leaderboard">

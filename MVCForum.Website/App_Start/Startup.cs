@@ -6,7 +6,7 @@ using Hangfire;
 namespace MvcForum.Web
 {
     using System;
-    using System.Data.Entity;
+    using System.Data;
     using System.Linq;
     using System.Web.Mvc;
     using System.Web.Routing;

@@ -1,10 +1,9 @@
-﻿namespace MvcForum.Web.Application
+namespace MvcForum.Web.Application
 {
     using System;
     using Core.Interfaces.Services;
     using Core.Ioc;
     using Core.Utilities;
-    using Unity;
 
     public static class DatesUi
     {

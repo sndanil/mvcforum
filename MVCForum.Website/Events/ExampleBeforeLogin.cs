@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.Events
+namespace MvcForum.Web.Events
 {
     using System;
     using System.Web;
@@ -7,7 +7,6 @@
     using Core.Interfaces.Events;
     using Core.Interfaces.Services;
     using Core.Ioc;
-    using Unity;
 
     // In this example I am adding an event to intercept when someone tries to login
     // The example below would be for a single sign on solution - Where you verify the user against a seperate 

@@ -1,8 +1,6 @@
 ﻿@model MvcForum.Core.Models.General.Theme
-@(Bundle.Css()
-      .Add($"{Model.ThemePath}/Content/Styles/imports.css")
-      .Add("~/Content/slideoutpanel.css")
-      .Add("~/Scripts/fancybox/jquery.fancybox.css")
-      .Add("~/Content/bootstrap/css/bootstrap.css")
-      .Add($"{Model.ThemePath}/Content/Styles/Theme.min.css")
-      .MvcRender($"~/content/cache/combined_{Model.ThemeName}_#.css"))
+<link rel="stylesheet" href="@Url.Content($"{Model.ThemePath}/Content/Styles/imports.css")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/slideoutpanel.css")" />
+<link rel="stylesheet" href="@Url.Content("~/Scripts/fancybox/jquery.fancybox.css")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/bootstrap/css/bootstrap.css")" />
+<link rel="stylesheet" href="@Url.Content($"{Model.ThemePath}/Content/Styles/Theme.min.css")" />

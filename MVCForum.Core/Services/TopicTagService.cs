@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -322,7 +322,7 @@
             //var test = _context.TopicTag.SqlQuery("").ToList<TopicTag>();
 
             var tags = _context.TopicTag
-                .Include(x => x.Topics.Select(s => s.Category))
+                .Include(x => x.Topics).ThenInclude(s => s.Category)
                 .AsNoTracking()
                 .Select(x => new
                 {

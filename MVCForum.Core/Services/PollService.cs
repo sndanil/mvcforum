@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -47,7 +47,7 @@
         {
             poll.DateCreated = DateTime.UtcNow;
             poll.IsClosed = false;
-            return _context.Poll.Add(poll);
+            return _context.Poll.Add(poll).Entity;
         }
 
         /// <inheritdoc />
@@ -197,7 +197,7 @@
         public PollAnswer Add(PollAnswer pollAnswer)
         {
             pollAnswer.Answer = StringUtils.SafePlainText(pollAnswer.Answer);
-            return _context.PollAnswer.Add(pollAnswer);
+            return _context.PollAnswer.Add(pollAnswer).Entity;
         }
 
         /// <inheritdoc />
@@ -234,7 +234,7 @@
         /// <inheritdoc />
         public PollVote Add(PollVote pollVote)
         {
-            return _context.PollVote.Add(pollVote);
+            return _context.PollVote.Add(pollVote).Entity;
         }
 
         /// <inheritdoc />

@@ -1,26 +1,21 @@
 ﻿namespace MvcForum.Core.Data.Context
 {
     using System;
-    using System.Data.Entity;
-    using System.Data.Entity.ModelConfiguration;
-    using System.Data.Entity.ModelConfiguration.Conventions;
-    using System.Data.Entity.Validation;
     using System.Linq;
     using System.Reflection;
+    using System.Threading;
     using System.Threading.Tasks;
     using Interfaces;
+    using Microsoft.EntityFrameworkCore;
     using Models.Activity;
     using Models.Entities;
     using Models.General;
 
     public partial class MvcForumContext : DbContext, IMvcForumContext
     {
-        /// <summary>
-        ///     Constructor
-        /// </summary>
-        public MvcForumContext()
+        public MvcForumContext(DbContextOptions<MvcForumContext> options) : base(options)
         {
-            Configuration.LazyLoadingEnabled = true;
+            ChangeTracker.LazyLoadingEnabled = true;
         }
 
         public virtual DbSet<Activity> Activity { get; set; }
@@ -54,9 +49,7 @@
         public virtual DbSet<UploadedFile> UploadedFile { get; set; }
         public virtual DbSet<Favourite> Favourite { get; set; }
         public virtual DbSet<GlobalPermissionForRole> GlobalPermissionForRole { get; set; }
-
         public virtual DbSet<PostEdit> PostEdit { get; set; }
-
 
         public override int SaveChanges()
         {
@@ -64,52 +57,37 @@
             {
                 return base.SaveChanges();
             }
-            catch (DbEntityValidationException ex)
+            catch (DbUpdateException ex)
             {
-                // Retrieve the error messages as a list of strings.
-                var errorMessages = ex.EntityValidationErrors
-                    .SelectMany(x => x.ValidationErrors)
-                    .Select(x => x.ErrorMessage);
-
-                // Join the list to a single string.
-                var fullErrorMessage = string.Join("; ", errorMessages);
-
-                // Combine the original exception message with the new one.
-                var exceptionMessage = string.Concat(ex.Message, " The validation errors are: ", fullErrorMessage);
-
-                // Throw a new DbEntityValidationException with the improved exception message.
-                throw new DbEntityValidationException(exceptionMessage, ex.EntityValidationErrors);
+                throw new InvalidOperationException(Flatten(ex), ex);
             }
         }
 
-        public override Task<int> SaveChangesAsync()
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            return SaveChangesAsyncCore(cancellationToken);
+        }
+
+        async Task<int> IMvcForumContext.SaveChangesAsync()
+        {
+            return await SaveChangesAsync(CancellationToken.None);
+        }
+
+        private async Task<int> SaveChangesAsyncCore(CancellationToken cancellationToken)
         {
             try
             {
-                return base.SaveChangesAsync();
+                return await base.SaveChangesAsync(cancellationToken);
             }
-            catch (DbEntityValidationException ex)
+            catch (DbUpdateException ex)
             {
-                // Retrieve the error messages as a list of strings.
-                var errorMessages = ex.EntityValidationErrors
-                    .SelectMany(x => x.ValidationErrors)
-                    .Select(x => x.ErrorMessage);
-
-                // Join the list to a single string.
-                var fullErrorMessage = string.Join("; ", errorMessages);
-
-                // Combine the original exception message with the new one.
-                var exceptionMessage = string.Concat(ex.Message, " The validation errors are: ", fullErrorMessage);
-
-                // Throw a new DbEntityValidationException with the improved exception message.
-                throw new DbEntityValidationException(exceptionMessage, ex.EntityValidationErrors);
+                throw new InvalidOperationException(Flatten(ex), ex);
             }
         }
 
-        /// <inheritdoc />
         public void RollBack()
         {
-            foreach (var entry in base.ChangeTracker.Entries())
+            foreach (var entry in ChangeTracker.Entries())
             {
                 switch (entry.State)
                 {
@@ -120,37 +98,54 @@
                         entry.State = EntityState.Detached;
                         break;
                     case EntityState.Deleted:
-                        // Note - problem with deleted entities:
-                        // When an entity is deleted its relationships to other entities are severed. 
-                        // This includes setting FKs to null for nullable FKs or marking the FKs as conceptually null (don’t ask!) 
-                        // if the FK property is not nullable. You’ll need to reset the FK property values to 
-                        // the values that they had previously in order to re-form the relationships. 
-                        // This may include FK properties in other entities for relationships where the 
-                        // deleted entity is the principal of the relationship–e.g. has the PK 
-                        // rather than the FK. I know this is a pain–it would be great if it could be made easier in the future, but for now it is what it is.
                         entry.State = EntityState.Unchanged;
                         break;
                 }
             }
         }
 
-        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // http://stackoverflow.com/questions/7924758/entity-framework-creates-a-plural-table-name-but-the-view-expects-a-singular-ta
-            modelBuilder.Conventions.Remove<PluralizingTableNameConvention>();
+            modelBuilder.HasPostgresExtension("citext");
+            ForumModel.Configure(modelBuilder);
 
-            var typesToRegister = Assembly.GetExecutingAssembly().GetTypes()
-                .Where(type => !string.IsNullOrWhiteSpace(type.Namespace))
-                .Where(type => type.BaseType != null && type.BaseType.IsGenericType
-                               && type.BaseType.GetGenericTypeDefinition() == typeof(EntityTypeConfiguration<>));
-
-            foreach (var type in typesToRegister)
+            foreach (var entity in modelBuilder.Model.GetEntityTypes().ToList())
             {
-                dynamic configurationInstance = Activator.CreateInstance(type);
-                modelBuilder.Configurations.Add(configurationInstance);
+                if (entity.ClrType == null
+                    || entity.ClrType == typeof(ForumModel.TopicTagJoin)
+                    || entity.ClrType == typeof(ForumModel.MembershipUserRoleJoin)
+                    || entity.ClrType == typeof(ForumModel.MembershipUserBadgeJoin))
+                {
+                    continue;
+                }
+                entity.SetTableName(entity.ClrType.Name);
+                foreach (var property in entity.GetProperties())
+                {
+                    if (property.ClrType == typeof(string))
+                    {
+                        property.SetColumnType("citext");
+                    }
+                }
             }
 
             base.OnModelCreating(modelBuilder);
+        }
+
+        private static string Flatten(Exception ex)
+        {
+            return string.Join("; ", new[] { ex.Message, ex.InnerException?.Message }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        }
+    }
+
+    public class ForumDesignTimeFactory : Microsoft.EntityFrameworkCore.Design.IDesignTimeDbContextFactory<MvcForumContext>
+    {
+        public MvcForumContext CreateDbContext(string[] args)
+        {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+            var options = new DbContextOptionsBuilder<MvcForumContext>();
+            options.UseLazyLoadingProxies();
+            options.UseNpgsql("Host=localhost;Port=5432;Database=mvcforum;Username=mvcforum;Password=mvcforum");
+            return new MvcForumContext(options.Options);
         }
     }
 }

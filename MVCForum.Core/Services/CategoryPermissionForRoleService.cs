@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -44,7 +44,7 @@
         /// <param name="categoryPermissionForRole"></param>
         public CategoryPermissionForRole Add(CategoryPermissionForRole categoryPermissionForRole)
         {
-            return _context.CategoryPermissionForRole.Add(categoryPermissionForRole);
+            return _context.CategoryPermissionForRole.Add(categoryPermissionForRole).Entity;
         }
 
         /// <summary>

@@ -8,7 +8,7 @@
     /// </summary>
     public class SectionSummary
     {
-        public Section Section { get; set; }
-        public List<CategorySummary> CategorySummaries { get; set; }
+        public virtual Section Section { get; set; }
+        public virtual List<CategorySummary> CategorySummaries { get; set; }
     }
 }

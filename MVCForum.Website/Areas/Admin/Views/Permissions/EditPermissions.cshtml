@@ -148,14 +148,13 @@
 
 
 
-@helper DisableCheckBox(string permissionName)
-{
-    if (Model.MembershipRole.RoleName == Constants.GuestRoleName && permissionName != ForumConfiguration.Instance.PermissionDenyAccess)
+@functions {
+    string DisableCheckBox(string permissionName)
     {
-        <text>disabled</text>
-    }
-    else
-    {
-        <text></text>
+        if (Model.MembershipRole.RoleName == Constants.GuestRoleName && permissionName != ForumConfiguration.Instance.PermissionDenyAccess)
+        {
+            return "disabled";
+        }
+        return string.Empty;
     }
 }

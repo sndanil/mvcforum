@@ -9,7 +9,7 @@
             {
                 if (Model.ModerateCount > 0)
                 {
-                    <span class="badge">@Model.ModerateCount</span> 
+                    <span class="badge">@Model.ModerateCount</span>
                 }
                 if (Model.NewPrivateMessageCount > 0)
                 {
@@ -22,51 +22,64 @@
             }
         </a>
         <ul class="dropdown-menu" role="menu">
-            @Html.Raw(DropDownContents())
+            @DropDownContents()
         </ul>
     </li>
 }
 else
 {
-    @Html.Raw(DropDownContents())
+    @DropDownContents()
 }
 
-
-
-@helper DropDownContents()
-{
-    if (User.IsInRole(Constants.AdminRoleName))
+@functions {
+    Microsoft.AspNetCore.Html.IHtmlContent DropDownContents()
     {
-        <li><a class="auto-admin" href="@Url.Action("Index", "Admin", new {area = "Admin"}, null)">@Html.LanguageString("Layout.Nav.Admin")</a></li>
+        var builder = new Microsoft.AspNetCore.Html.HtmlContentBuilder();
+        if (User.IsInRole(Constants.AdminRoleName))
+        {
+            builder.AppendHtml("<li><a class=\"auto-admin\" href=\"");
+            builder.Append(Url.Action("Index", "Admin", new { area = "Admin" }));
+            builder.AppendHtml("\">");
+            builder.AppendHtml(Html.LanguageString("Layout.Nav.Admin"));
+            builder.AppendHtml("</a></li>");
+        }
+        builder.AppendHtml("<li>");
+        builder.AppendHtml(Html.ActionLink(Html.LanguageString("Members.SearchMembers").ToString(), "Search", "Members"));
+        builder.AppendHtml("</li>");
+        builder.AppendHtml("<li><a href=\"");
+        builder.Append(Url.Action("Edit", "Members", new { id = Model.CurrentUser.Id }));
+        builder.AppendHtml("\">");
+        builder.AppendHtml(Html.LanguageString("Buttons.Edit"));
+        builder.Append(" ");
+        builder.Append(Model.CurrentUser.UserName);
+        builder.AppendHtml("</a></li>");
+        if (Model.CanViewPrivateMessages)
+        {
+            builder.AppendHtml("<li><a href=\"");
+            builder.Append(Url.Action("Index", "PrivateMessage"));
+            builder.AppendHtml("\">");
+            builder.AppendHtml(Html.LanguageString("PM.PrivateMessages"));
+            if (Model.NewPrivateMessageCount > 0)
+            {
+                builder.AppendHtml("<span class=\"badge\">");
+                builder.Append(Model.NewPrivateMessageCount.ToString());
+                builder.AppendHtml("</span>");
+            }
+            builder.AppendHtml("</a></li>");
+        }
+        if (Model.ModerateCount > 0)
+        {
+            builder.AppendHtml("<li><a href=\"");
+            builder.Append(Url.Action("Index", "Moderate"));
+            builder.AppendHtml("\" class=\"moderatepanelnav\">");
+            builder.AppendHtml(Html.LanguageString("Moderate.NavText"));
+            builder.AppendHtml("<span class=\"badge\">");
+            builder.Append(Model.ModerateCount.ToString());
+            builder.AppendHtml("</span></a></li>");
+        }
+        builder.AppendHtml("<li>");
+        builder.AppendHtml(Html.ActionLink(Html.LanguageString("LogOn.LogOff").ToString(), "LogOff", "Members"));
+        builder.AppendHtml("</li>");
+        return builder;
     }
-    <li>@Html.ActionLink(Html.LanguageString("Members.SearchMembers"), "Search", "Members")</li>
-    <li>
-        <a href="@Url.Action("Edit", "Members", new { id = Model.CurrentUser.Id })">@Html.LanguageString("Buttons.Edit") @Model.CurrentUser.UserName</a>
-    </li>
-    if (Model.CanViewPrivateMessages)
-    {
-        <li>
-            <a href="@Url.Action("Index", "PrivateMessage")">
-                @Html.LanguageString("PM.PrivateMessages")
-                @if (Model.NewPrivateMessageCount > 0)
-                {
-                    <span class="badge">@Model.NewPrivateMessageCount</span>
-                }
-            </a>
-        </li>
-}
-    if (Model.ModerateCount > 0)
-    {
-        <li>
-            <a href="@Url.Action("Index", "Moderate")" class="moderatepanelnav" data-name="@Html.Lang("Moderate.NavText")">
-                @Html.LanguageString("Moderate.NavText")
-                @if (Model.ModerateCount > 0)
-                {
-                    <span class="badge">@Model.ModerateCount</span>
-                }
-            </a>
-        </li>
-    }
-
-    <li>@Html.ActionLink(Html.LanguageString("LogOn.LogOff"), "LogOff", "Members")</li>
 }

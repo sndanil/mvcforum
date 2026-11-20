@@ -1,9 +1,11 @@
-﻿namespace MvcForum.Web.ViewModels.Member
+namespace MvcForum.Web.ViewModels.Member
 {
     using System;
     using System.ComponentModel.DataAnnotations;
     using System.Web;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Application;
     using Core.Constants;
 

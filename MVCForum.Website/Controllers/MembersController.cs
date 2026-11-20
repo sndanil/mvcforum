@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.Controllers
+namespace MvcForum.Web.Controllers
 {
     using System;
     using System.Linq;
@@ -6,7 +6,9 @@
     using System.Text;
     using System.Threading.Tasks;
     using System.Web;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using System.Web.Security;
     using Core;
     using Core.Constants;
@@ -259,7 +261,7 @@
             }
 
             // You can return anything to reset the timer.
-            return Json(new { Timer = "reset" }, JsonRequestBehavior.AllowGet);
+            return Json(new { Timer = "reset" });
         }
 
         /// <summary>
@@ -369,35 +371,6 @@
                 return MemberRegisterLogic(pipeline);
             }
             return RedirectToAction("Index", "Home");
-        }
-
-        /// <summary>
-        ///     Social login validator which passes view model as temp data
-        /// </summary>
-        /// <returns></returns>
-        public virtual async Task<ActionResult> SocialLoginValidator()
-        {
-            // Store the viewModel in TempData - Which we'll use in the register logic
-            if (TempData[Constants.MemberRegisterViewModel] != null)
-            {
-                var userModel = TempData[Constants.MemberRegisterViewModel] as MemberAddViewModel;
-
-                // Get the user model
-                var user = userModel.ToMembershipUser();
-
-                var pipeline = await MembershipService.CreateUser(user, userModel.LoginType);
-                if (!pipeline.Successful)
-                {
-                    ModelState.AddModelError(string.Empty, pipeline.ProcessLog.FirstOrDefault());
-                    return View("Register");
-                }
-
-                // Do the register logic
-                return MemberRegisterLogic(pipeline);
-            }
-
-            ModelState.AddModelError(string.Empty, LocalizationService.GetResourceString("Errors.GenericMessage"));
-            return View("Register");
         }
 
         /// <summary>

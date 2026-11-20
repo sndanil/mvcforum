@@ -8,7 +8,7 @@
     {
         public const string KeyUserId = @"UserID";
 
-        public MembershipUser User { get; set; }
+        public virtual MembershipUser User { get; set; }
         
         /// <summary>
         /// Constructor - useful when constructing a badge activity after reading database

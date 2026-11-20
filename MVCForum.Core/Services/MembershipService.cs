@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Data.SqlTypes;
     using System.Linq;
     using System.Security.Principal;
@@ -155,7 +155,7 @@
 
         public MembershipUser Add(MembershipUser newUser)
         {
-            return _context.MembershipUser.Add(newUser);
+            return _context.MembershipUser.Add(newUser).Entity;
         }
 
         public MembershipUser SanitizeUser(MembershipUser membershipUser)
@@ -440,14 +440,14 @@
 
         private MembershipUser GetUserBase(string username, bool removeTracking = false)
         {
-            var memberQuery = _context.MembershipUser.Include(x => x.Roles);
+            System.Linq.IQueryable<MembershipUser> memberQuery = _context.MembershipUser.Include(x => x.Roles);
 
             if (removeTracking)
             {
                 memberQuery = memberQuery.AsNoTracking();
             }
 
-            var member = memberQuery.FirstOrDefault(name => name.UserName.Equals(username, StringComparison.CurrentCultureIgnoreCase));
+            var member = memberQuery.FirstOrDefault(name => name.UserName == username);
 
             // Do a check to log out the user if they are logged in and have been deleted
             if (member == null && HttpContext.Current.User.Identity.Name == username)

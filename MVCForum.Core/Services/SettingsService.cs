@@ -1,7 +1,7 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -67,7 +67,7 @@
 
         public Settings Add(Settings settings)
         {
-            return _context.Setting.Add(settings);
+            return _context.Setting.Add(settings).Entity;
         }
 
         public Settings Get(Guid id)

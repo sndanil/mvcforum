@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Reflection;
     using System.Threading.Tasks;
@@ -18,7 +18,6 @@
     using Models.Enums;
     using Models.General;
     using Reflection;
-    using Unity;
     using Utilities;
 
     public partial class BadgeService : IBadgeService
@@ -305,7 +304,7 @@
 
         public Badge Add(Badge newBadge)
         {
-            return _context.Badge.Add(newBadge);
+            return _context.Badge.Add(newBadge).Entity;
         }
 
         public void Delete(Badge badge)

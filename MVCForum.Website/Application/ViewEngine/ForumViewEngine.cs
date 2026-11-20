@@ -1,11 +1,13 @@
-﻿// Credit where credit is due, most of this is lifted from Funnel Web MVC
+// Credit where credit is due, most of this is lifted from Funnel Web MVC
 // http://www.funnelweblog.com/
 
 namespace MvcForum.Web.Application.ViewEngine
 {
     using System;
     using System.Linq;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
 
     public class ForumViewEngine : IViewEngine
     {

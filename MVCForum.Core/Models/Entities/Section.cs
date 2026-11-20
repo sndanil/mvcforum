@@ -1,10 +1,10 @@
-﻿namespace MvcForum.Core.Models.Entities
+namespace MvcForum.Core.Models.Entities
 {
     using System;
     using System.Collections.Generic;
     using System.ComponentModel;
     using System.ComponentModel.DataAnnotations;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
     using Constants;
     using Interfaces;
     using Utilities;

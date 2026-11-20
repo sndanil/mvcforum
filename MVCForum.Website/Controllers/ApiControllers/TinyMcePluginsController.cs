@@ -1,22 +1,21 @@
-﻿namespace MvcForum.Web.Controllers.ApiControllers
+namespace MvcForum.Web.Controllers.ApiControllers
 {
     using System;
     using System.IO;
     using System.Linq;
     using System.Web;
     using System.Web.Hosting;
-    using System.Web.Http;
+    using Microsoft.AspNetCore.Mvc;
     using Core;
     using Core.ExtensionMethods;
     using Core.Interfaces;
     using Core.Interfaces.Services;
     using Core.Ioc;
     using Core.Models.General;
-    using Unity;
 
     [Authorize]
-    [RoutePrefix("api/TinyMce")]
-    public partial class TinyMcePluginsController : ApiController
+    [Route("api/TinyMce")]
+    public partial class TinyMcePluginsController : Controller
     {
         //private void SetPrincipal(IPrincipal principal)
         //{
@@ -46,14 +45,14 @@
 
             try
             {
-                if (HttpContext.Current.Request.Files.AllKeys.Any())
+                if (System.Web.HttpContext.Current.Request.Files.AllKeys.Any())
                 {
                     // Get the uploaded image from the Files collection
-                    var httpPostedFile = HttpContext.Current.Request.Files["file"];
+                    var httpPostedFile = System.Web.HttpContext.Current.Request.Files["file"];
                     if (httpPostedFile != null)
                     {
                         HttpPostedFileBase photo = new HttpPostedFileWrapper(httpPostedFile);
-                        var loggedOnReadOnlyUser = memberService.GetUser(HttpContext.Current.User.Identity.Name);
+                        var loggedOnReadOnlyUser = memberService.GetUser(System.Web.HttpContext.Current.User.Identity.Name);
                         var permissions =
                             roleService.GetPermissions(null, loggedOnReadOnlyUser.Roles.FirstOrDefault());
                         // Get the permissions for this category, and check they are allowed to update

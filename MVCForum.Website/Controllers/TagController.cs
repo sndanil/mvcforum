@@ -1,8 +1,10 @@
-﻿namespace MvcForum.Web.Controllers
+namespace MvcForum.Web.Controllers
 {
     using System.Collections.Generic;
     using System.Linq;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core.ExtensionMethods;
     using Core.Interfaces;
     using Core.Interfaces.Services;
@@ -51,7 +53,7 @@
 
             if (!tags.Any())
             {
-                return Json(returnList, JsonRequestBehavior.AllowGet);
+                return Json(returnList);
             }
 
             foreach (var topicTag in tags)
@@ -59,7 +61,7 @@
                 returnList.Add(topicTag.Tag);
             }
 
-            return Json(returnList, JsonRequestBehavior.AllowGet);
+            return Json(returnList);
         }
     }
 }

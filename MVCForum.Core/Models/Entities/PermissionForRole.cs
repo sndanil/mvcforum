@@ -2,9 +2,9 @@
 {
     public partial class PermissionForRole
     {
-        public Permission Permission { get; set; }
-        public MembershipRole MembershipRole { get; set; }
-        public Category Category { get; set; }
+        public virtual Permission Permission { get; set; }
+        public virtual MembershipRole MembershipRole { get; set; }
+        public virtual Category Category { get; set; }
         public bool IsTicked { get; set; }
     }
 }

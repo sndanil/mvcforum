@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -37,7 +37,7 @@
 
         public BannedEmail Add(BannedEmail bannedEmail)
         {
-            return _context.BannedEmail.Add(bannedEmail);
+            return _context.BannedEmail.Add(bannedEmail).Entity;
         }
 
         public void Delete(BannedEmail bannedEmail)

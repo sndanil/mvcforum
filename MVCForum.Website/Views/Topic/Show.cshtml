@@ -9,7 +9,7 @@
     ViewBag.Title = Html.Raw(AppHelpers.CreatePageTitle(Model.Topic, Html.LanguageString("Topic.TitleFallBack")));
     ViewBag.MetaDesc = StringUtils.ReturnAmountWordsFromString(string.Concat(StringUtils.StripHtmlFromString(Model.StarterPost.Post.PostContent), "..."), 20);
 
-    if (Request.QueryString.AllKeys.Any())
+    if (Context.Request.Query.Keys.Any())
     {
         ViewBag.Canonical = Html.Raw(string.Format("<link rel=\"canonical\" href=\"{0}\"/>", Model.Topic.NiceUrl));
     }
@@ -29,11 +29,11 @@
 
     // Set a ViewBag for the category
     //TempData[Constants.DefaultCategoryViewBagName] = Model.Topic.Category.Id;
-    var qs = Request.QueryString[Constants.PostOrderBy] ?? string.Empty;
+    var qs = Context.Request.Query[Constants.PostOrderBy].ToString() ?? string.Empty;
 }
 @section SocialMeta {
     <meta property="og:title" content="@ViewBag.Title" />
-    <meta property="og:url" content="@HttpContext.Current.Request.Url.AbsoluteUri" />
+    <meta property="og:url" content="@Context.Request.GetEncodedUrl()" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="@ViewBag.Title" />

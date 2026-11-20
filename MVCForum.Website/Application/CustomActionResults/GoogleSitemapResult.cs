@@ -1,8 +1,10 @@
-﻿namespace MvcForum.Web.Application.CustomActionResults
+namespace MvcForum.Web.Application.CustomActionResults
 {
     using System;
     using System.Collections.Generic;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using System.Xml;
     using Core.Models.General;
 
@@ -15,14 +17,15 @@
             _items = new List<SitemapEntry>(items);
         }
 
-        public override void ExecuteResult(ControllerContext context)
+        public override async System.Threading.Tasks.Task ExecuteResultAsync(ActionContext context)
         {
-            var settings = new XmlWriterSettings {Indent = true, NewLineHandling = NewLineHandling.Entitize};
+            var settings = new XmlWriterSettings {Indent = true, NewLineHandling = NewLineHandling.Entitize, CloseOutput = false};
 
             context.HttpContext.Response.ContentType = "text/xml";
-            using (var _writer = XmlWriter.Create(context.HttpContext.Response.OutputStream, settings))
+            using (var _writer = XmlWriter.Create(context.HttpContext.Response.Body, settings))
             {
-                var currentUrl = context.HttpContext.Request.Url.GetLeftPart(UriPartial.Authority);
+                var request = context.HttpContext.Request;
+                var currentUrl = $"{request.Scheme}://{request.Host}";
 
                 // Begin structure
                 _writer.WriteStartElement("urlset", "http://www.sitemaps.org/schemas/sitemap/0.9");

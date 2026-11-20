@@ -27,7 +27,7 @@
         </div>
     }
     <div id="createpostholder">
-        @using (Ajax.BeginForm("CreatePost", "Post", null, new AjaxOptions
+        @using (Html.AjaxBeginForm("CreatePost", "Post", null, new AjaxOptions
         {
             HttpMethod = "POST",
             LoadingElementId = "createpostwait",

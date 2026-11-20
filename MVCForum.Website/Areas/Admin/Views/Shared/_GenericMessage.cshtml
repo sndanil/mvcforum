@@ -3,9 +3,14 @@
 @using MvcForum.Web.ViewModels.Admin
 @{
     var genericMessage = new GenericMessageViewModel();
-    if (TempData[Constants.MessageViewBagName] != null)
+    var storedMessage = TempData[Constants.MessageViewBagName];
+    if (storedMessage is GenericMessageViewModel messageModel)
     {
-        genericMessage = (GenericMessageViewModel)TempData[Constants.MessageViewBagName];
+        genericMessage = messageModel;
+    }
+    else if (storedMessage is string messageJson && !string.IsNullOrWhiteSpace(messageJson))
+    {
+        genericMessage = Newtonsoft.Json.JsonConvert.DeserializeObject<GenericMessageViewModel>(messageJson) ?? genericMessage;
     }
     else if (ViewBag.Message != null)
     {

@@ -3,23 +3,20 @@
     var app_base = '@Url.Content("~/")';
     var largeSpinnerBlockImage = '@Url.Content("~/content/Images/ajaxloader-large.gif")';
 </script>
-@(Bundle.JavaScript()
-    .Add("~/Scripts/jquery-3.1.0.min.js")
-    .Add("~/Scripts/jquery-ui.min.js")
-    .Add("~/Scripts/jquery.unobtrusive-ajax.js")
-    .Add("~/Content/bootstrap/js/bootstrap.min.js")
-    .Add("~/scripts/pushy/pushy.js")
-    .Add("~/Scripts/jquery.validate.min.js")
-    .Add("~/Scripts/jquery.validate.unobtrusive.min.js")
-    .Add("~/Scripts/fancybox/jquery.fancybox.js")
-    .Add("~/Scripts/plugins.js")
-    .Add("~/Scripts/notifications.js")
-    .Add("~/Scripts/slideoutpanel.js")
-    .Add("~/Scripts/language.js")
-    .Add("~/Scripts/badges.js")
-    .Add("~/Scripts/topic-post.js")
-    .Add("~/Scripts/privatemessage.js")
-    .Add("~/Scripts/general.js")
-    .Add($"{Model.ThemePath}/Content/Scripts/general.js")
-    .MvcRender($"~/scripts/cache/combined_{Model.ThemeName}_#.js")
-)
+<script src="@Url.Content("~/Scripts/jquery-3.1.0.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery-ui.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.js")"></script>
+<script src="@Url.Content("~/Content/bootstrap/js/bootstrap.min.js")"></script>
+<script src="@Url.Content("~/scripts/pushy/pushy.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+<script src="@Url.Content("~/Scripts/fancybox/jquery.fancybox.js")"></script>
+<script src="@Url.Content("~/Scripts/plugins.js")"></script>
+<script src="@Url.Content("~/Scripts/notifications.js")"></script>
+<script src="@Url.Content("~/Scripts/slideoutpanel.js")"></script>
+<script src="@Url.Content("~/Scripts/language.js")"></script>
+<script src="@Url.Content("~/Scripts/badges.js")"></script>
+<script src="@Url.Content("~/Scripts/topic-post.js")"></script>
+<script src="@Url.Content("~/Scripts/privatemessage.js")"></script>
+<script src="@Url.Content("~/Scripts/general.js")"></script>
+<script src="@Url.Content($"{Model.ThemePath}/Content/Scripts/general.js")"></script>

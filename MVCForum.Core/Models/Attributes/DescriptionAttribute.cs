@@ -1,9 +1,8 @@
-﻿namespace MvcForum.Core.Models.Attributes
+namespace MvcForum.Core.Models.Attributes
 {
     using System;
     using Interfaces.Services;
     using Ioc;
-    using Unity;
 
     [AttributeUsage(AttributeTargets.Class)]
     public class DescriptionAttribute : Attribute

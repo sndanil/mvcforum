@@ -25,7 +25,7 @@
 }
 @section SocialMeta {
     <meta property="og:title" content="@ViewBag.Title" />
-    <meta property="og:url" content="@HttpContext.Current.Request.Url.AbsoluteUri" />
+    <meta property="og:url" content="@Context.Request.GetEncodedUrl()" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="@ViewBag.Title" />

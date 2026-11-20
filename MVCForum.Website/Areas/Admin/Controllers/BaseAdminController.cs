@@ -1,7 +1,10 @@
-﻿namespace MvcForum.Web.Areas.Admin.Controllers
+namespace MvcForum.Web.Areas.Admin.Controllers
 {
     using System;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+using MvcForum.Web.Controllers;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core.Constants;
     using Core.Interfaces;
     using Core.Interfaces.Services;
@@ -12,7 +15,8 @@
     /// <summary>
     ///     A base class for the white site controllers
     /// </summary>
-    public class BaseAdminController : Controller
+    [Area("Admin")]
+    public class BaseAdminController : ForumController
     {
         protected readonly ILocalizationService LocalizationService;
         protected readonly ILoggingService LoggingService;

@@ -1,25 +1,27 @@
-﻿namespace MvcForum.Web.Application.ExtensionMethods
+namespace MvcForum.Web.Application.ExtensionMethods
 {
     using System;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
     using System.Web;
-    using System.Web.Mvc;
-    using System.Web.Mvc.Html;
-    using System.Web.Routing;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Routing;
+    using Microsoft.Extensions.DependencyInjection;
     using Core;
     using Core.Interfaces.Services;
     using Core.Ioc;
     using Core.Models.Entities;
-    using Unity;
 
     public static class Extensions
     {
         /// <summary>
         ///     Create an action link to an action in the Admin area.
         /// </summary>
-        public static MvcHtmlString AdminActionLink(this HtmlHelper htmlHelper, string linkText, string actionName,
+        public static IHtmlContent AdminActionLink(this IHtmlHelper htmlHelper, string linkText, string actionName,
             string adminControllerName)
         {
             // http://stackoverflow.com/questions/2036305/how-to-specify-an-area-name-in-an-action-link
@@ -36,12 +38,12 @@
         /// </summary>
         /// <param name="helper"></param>
         /// <returns></returns>
-        public static Settings Settings(this HtmlHelper helper)
+        public static Settings Settings(this IHtmlHelper helper)
         {
             return UnityHelper.Container.Resolve<ISettingsService>().GetSettings();
         }
 
-        public static MembershipUser CurrentMember(this HtmlHelper helper)
+        public static MembershipUser CurrentMember(this IHtmlHelper helper)
         {
             if (HttpContext.Current.User.Identity.IsAuthenticated)
             {
@@ -77,12 +79,12 @@
         /// <param name="key"></param>
         /// <returns></returns>
         //[Obsolete]
-        public static string LanguageString(this HtmlHelper helper, string key)
+        public static string LanguageString(this IHtmlHelper helper, string key)
         {
             return Lang(helper, key);
         }
 
-        public static string Lang(this HtmlHelper helper, string key)
+        public static string Lang(this IHtmlHelper helper, string key)
         {
             var locService = UnityHelper.Container.Resolve<ILocalizationService>();
             return locService.GetResourceString(key);
@@ -107,7 +109,7 @@
         //  </ul>
         //</nav>
 
-        public static MvcHtmlString Pager(this HtmlHelper helper, int currentPage, int pageSize, int totalItemCount,
+        public static IHtmlContent Pager(this IHtmlHelper helper, int currentPage, int pageSize, int totalItemCount,
             object routeValues, string actionOveride = null, string controllerOveride = null)
         {
             // how many pages to display in each page group const  	
@@ -123,10 +125,11 @@
             currentPage = Math.Max(currentPage, 1);
             currentPage = Math.Min(currentPage, pageCount);
 
-            var urlHelper = new UrlHelper(helper.ViewContext.RequestContext, helper.RouteCollection);
-            var containerdiv = new TagBuilder("nav");
-            var container = new TagBuilder("ul");
-            container.AddCssClass("pagination");
+            var urlHelper = helper.ViewContext.HttpContext.RequestServices
+                .GetRequiredService<Microsoft.AspNetCore.Mvc.Routing.IUrlHelperFactory>()
+                .GetUrlHelper(helper.ViewContext);
+            var container = new System.Text.StringBuilder();
+            container.Append("<ul class=\"pagination\">");
             var actionName = !string.IsNullOrWhiteSpace(actionOveride)
                 ? actionOveride
                 : helper.ViewContext.RouteData.GetRequiredString("action");
@@ -150,71 +153,41 @@
             // over the page count  	
             var groupStart = lastGroupNumber - (cGroupSize - 1);
 
-            // if we are past the first page  	
-            if (currentPage > 1)
+            void Link(string css, string text, int page)
             {
-                var previousli = new TagBuilder("li");
-                var previous = new TagBuilder("a");
-                previous.SetInnerText("«");
-                previous.AddCssClass("previous");
-                var routingValues = new RouteValueDictionary(routeValues) {{"p", currentPage - 1}};
-                previous.MergeAttribute("href", urlHelper.Action(actionName, controllerName, routingValues));
-                previousli.InnerHtml = previous.ToString();
-                container.InnerHtml += previousli;
+                var routingValues = new RouteValueDictionary(routeValues) { { "p", page } };
+                var href = urlHelper.Action(actionName, controllerName, routingValues);
+                container.Append("<li class=\"").Append(css).Append("\"><a href=\"")
+                    .Append(href).Append("\">").Append(text).Append("</a></li>");
             }
 
-            // if we have past the first page group  	
+            if (currentPage > 1)
+            {
+                Link("previous", "\u00ab", currentPage - 1);
+            }
+
             if (currentPage > cGroupSize)
             {
-                var previousDotsli = new TagBuilder("li");
-                var previousDots = new TagBuilder("a");
-                previousDots.SetInnerText("...");
-                previousDots.AddCssClass("previous-dots");
-                var routingValues = new RouteValueDictionary(routeValues) {{"p", groupStart - cGroupSize}};
-                previousDots.MergeAttribute("href", urlHelper.Action(actionName, controllerName, routingValues));
-                previousDotsli.InnerHtml = previousDots.ToString();
-                container.InnerHtml += previousDotsli.ToString();
+                Link("previous-dots", "...", groupStart - cGroupSize);
             }
 
             for (var i = groupStart; i <= groupEnd; i++)
             {
-                var pageNumberli = new TagBuilder("li");
-                pageNumberli.AddCssClass(i == currentPage ? "active" : "p");
-                var pageNumber = new TagBuilder("a");
-                pageNumber.SetInnerText(i.ToString());
-                var routingValues = new RouteValueDictionary(routeValues) {{"p", i}};
-                pageNumber.MergeAttribute("href", urlHelper.Action(actionName, controllerName, routingValues));
-                pageNumberli.InnerHtml = pageNumber.ToString();
-                container.InnerHtml += pageNumberli.ToString();
+                Link(i == currentPage ? "active" : "p", i.ToString(), i);
             }
 
-            // if there are still pages past the end of this page group  	
             if (pageCount > groupEnd)
             {
-                var nextDotsli = new TagBuilder("li");
-                var nextDots = new TagBuilder("a");
-                nextDots.SetInnerText("...");
-                nextDots.AddCssClass("next-dots");
-                var routingValues = new RouteValueDictionary(routeValues) {{"p", groupEnd + 1}};
-                nextDots.MergeAttribute("href", urlHelper.Action(actionName, controllerName, routingValues));
-                nextDotsli.InnerHtml = nextDots.ToString();
-                container.InnerHtml += nextDotsli.ToString();
+                Link("next-dots", "...", groupEnd + 1);
             }
 
-            // if we still have pages left to show  	
             if (currentPage < pageCount)
             {
-                var nextli = new TagBuilder("li");
-                var next = new TagBuilder("a");
-                next.SetInnerText("»");
-                next.AddCssClass("next");
-                var routingValues = new RouteValueDictionary(routeValues) {{"p", currentPage + 1}};
-                next.MergeAttribute("href", urlHelper.Action(actionName, controllerName, routingValues));
-                nextli.InnerHtml = next.ToString();
-                container.InnerHtml += nextli.ToString();
+                Link("next", "\u00bb", currentPage + 1);
             }
-            containerdiv.InnerHtml = container.ToString();
-            return MvcHtmlString.Create(containerdiv.ToString());
+
+            container.Append("</ul>");
+            return new Microsoft.AspNetCore.Html.HtmlString("<nav>" + container + "</nav>");
         }
     }
 

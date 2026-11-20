@@ -1,10 +1,9 @@
-﻿namespace MvcForum.Web.Application
+namespace MvcForum.Web.Application
 {
     using System.ComponentModel;
     using Core.Interfaces;
     using Core.Interfaces.Services;
     using Core.Ioc;
-    using Unity;
 
     public class ForumMvcResourceDisplayName : DisplayNameAttribute, IModelAttribute
     {

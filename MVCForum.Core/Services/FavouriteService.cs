@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Events;
@@ -38,7 +38,7 @@
 
             if (!e.Cancel)
             {
-                favourite = _context.Favourite.Add(favourite);
+                favourite = _context.Favourite.Add(favourite).Entity;
 
                 EventManager.Instance.FireAfterFavourite(this, new FavouriteEventArgs {Favourite = favourite});
             }
@@ -48,7 +48,7 @@
 
         public Favourite Delete(Favourite favourite)
         {
-            return _context.Favourite.Remove(favourite);
+            return _context.Favourite.Remove(favourite).Entity;
         }
 
         public List<Favourite> GetAll()

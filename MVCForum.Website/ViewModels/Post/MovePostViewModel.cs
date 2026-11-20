@@ -1,8 +1,10 @@
-﻿namespace MvcForum.Web.ViewModels.Post
+namespace MvcForum.Web.ViewModels.Post
 {
     using System;
     using System.Collections.Generic;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Application;
 
     public class MovePostViewModel

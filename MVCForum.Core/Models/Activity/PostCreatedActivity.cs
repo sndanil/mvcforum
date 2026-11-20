@@ -6,7 +6,7 @@
 
     public class PostCreatedActivity : ActivityBase
     {
-        public Post Post { get; set; }
+        public virtual Post Post { get; set; }
 
         public PostCreatedActivity(Activity activity, Post post)
         {

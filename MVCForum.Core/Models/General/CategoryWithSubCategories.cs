@@ -11,7 +11,7 @@
     /// </summary>
     public partial class CategoryWithSubCategories
     {
-        public Category Category { get; set; }
-        public IEnumerable<Category> SubCategories { get; set; }
+        public virtual Category Category { get; set; }
+        public virtual IEnumerable<Category> SubCategories { get; set; }
     }
 }

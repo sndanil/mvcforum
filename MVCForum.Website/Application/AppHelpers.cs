@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.Application
+namespace MvcForum.Web.Application
 {
     using System;
     using System.Collections.Generic;
@@ -7,13 +7,18 @@
     using System.Net;
     using System.Web;
     using System.Web.Hosting;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.Extensions.DependencyInjection;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core;
     using Core.Constants;
     using Core.Interfaces;
     using Core.Models.Entities;
     using Core.Providers.Storage;
     using Core.Utilities;
+    using ExtensionMethods;
 
     public static class AppHelpers
     {
@@ -42,7 +47,7 @@
                 throw new ArgumentNullException("request");
             }
 
-            var path = request.Path;
+            var path = request.Path.Value;
             var extension = VirtualPathUtility.GetExtension(path);
 
             if (extension == null)
@@ -105,9 +110,11 @@
         private const string CanonicalPrev = "<link href=\"{0}\" rel=\"prev\" />";
         private const string Canonical = "<link href=\"{0}\" rel=\"canonical\" />";
 
-        public static string CanonicalPagingTag(int totalItemCount, int pageSize, HtmlHelper helper)
+        public static string CanonicalPagingTag(int totalItemCount, int pageSize, Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper helper)
         {
-            var urlHelper = new UrlHelper(helper.ViewContext.RequestContext, helper.RouteCollection);
+            var urlHelper = helper.ViewContext.HttpContext.RequestServices
+                .GetRequiredService<Microsoft.AspNetCore.Mvc.Routing.IUrlHelperFactory>()
+                .GetUrlHelper(helper.ViewContext);
             var currentAction = helper.ViewContext.RouteData.GetRequiredString("Action");
             var url = urlHelper.Action(currentAction, new { });
 
@@ -116,7 +123,7 @@
             var nextTag = string.Empty;
             var previousTag = string.Empty;
 
-            var req = HttpContext.Current.Request["p"];
+            var req = System.Web.HttpContext.Current.Request["p"];
             var page = req != null ? Convert.ToInt32(req) : 1;
 
             // Sort the canonical tag out

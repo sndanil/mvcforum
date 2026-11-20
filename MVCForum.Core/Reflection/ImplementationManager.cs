@@ -1,11 +1,10 @@
-﻿namespace MvcForum.Core.Reflection
+namespace MvcForum.Core.Reflection
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
     using Ioc;
-    using Unity;
 
     public static class ImplementationManager
     {

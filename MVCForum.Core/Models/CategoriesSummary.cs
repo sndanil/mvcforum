@@ -7,9 +7,9 @@
     /// </summary>
     public class CategorySummary
     {
-        public Category Category { get; set; }
+        public virtual Category Category { get; set; }
         public int TopicCount { get; set; }
         public int PostCount { get; set; }
-        public Topic MostRecentTopic { get; set; }
+        public virtual Topic MostRecentTopic { get; set; }
     }
 }

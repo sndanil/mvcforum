@@ -1,10 +1,13 @@
-﻿namespace MvcForum.Web.Controllers
+namespace MvcForum.Web.Controllers
 {
     using System.Globalization;
     using System.Threading;
-    using System.Web.Mvc;
-    using System.Web.Routing;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
+    using Microsoft.AspNetCore.Routing;
     using System.Web.Security;
+    using Application;
     using Core.Constants;
     using Core.Interfaces;
     using Core.Interfaces.Services;
@@ -14,12 +17,12 @@
     /// <summary>
     ///     A base class for the white site controllers
     /// </summary>
-    public partial class BaseController : Controller
+    public partial class BaseController : ForumController
     {
         protected readonly ICacheService CacheService;
-        protected readonly ILocalizationService LocalizationService;
-        protected readonly ILoggingService LoggingService;
-        protected readonly IMembershipService MembershipService;
+        internal readonly ILocalizationService LocalizationService;
+        internal readonly ILoggingService LoggingService;
+        internal readonly IMembershipService MembershipService;
         protected readonly IRoleService RoleService;
         protected readonly ISettingsService SettingsService;
         protected readonly IMvcForumContext Context;
@@ -47,30 +50,21 @@
             LoggingService = loggingService;
         }
 
-        protected override void Initialize(RequestContext requestContext)
-        {
-            base.Initialize(requestContext);
-
-            if (Session != null)
-            {
-                // Set the culture per request
-                var ci = new CultureInfo(LocalizationService.CurrentLanguage.LanguageCulture);
-                Thread.CurrentThread.CurrentUICulture = ci;
-                Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(ci.Name);
-            }
-        }
-
         protected string Domain => StringUtils.ReturnCurrentDomain();
 
-        protected override void OnActionExecuting(ActionExecutingContext filterContext)
+        public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
+            var ci = new CultureInfo(LocalizationService.CurrentLanguage.LanguageCulture);
+            Thread.CurrentThread.CurrentUICulture = ci;
+            Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(ci.Name);
+
             var controller = filterContext.RouteData.Values["controller"];
             var action = filterContext.RouteData.Values["action"];
             var area = filterContext.RouteData.DataTokens["area"] ?? string.Empty;
             var settings = SettingsService.GetSettings();
 
             // Check if forum is closed
-            if (settings.IsClosed && !filterContext.IsChildAction)
+            if (settings.IsClosed && !ChildActionContext.IsActive)
             {
                 // Only redirect if its closed and user is NOT in the admin
                 if (controller.ToString().ToLower() != "closed" && controller.ToString().ToLower() != "members" &&
@@ -92,7 +86,7 @@
      
 
             // Check if they need to agree to permissions
-            if (SettingsService.GetSettings().AgreeToTermsAndConditions == true && !filterContext.IsChildAction &&
+            if (SettingsService.GetSettings().AgreeToTermsAndConditions == true && !ChildActionContext.IsActive &&
                 loggedOnReadOnlyUser != null && loggedOnReadOnlyUser.HasAgreedToTermsAndConditions != true)
             {
                 // Only redirect if its closed and user is NOT in the admin
@@ -135,7 +129,7 @@
             }
         }
 
-        protected void ShowMessage(GenericMessageViewModel messageViewModel)
+        internal void ShowMessage(GenericMessageViewModel messageViewModel)
         {
             //ViewData[Constants.MessageViewBagName] = messageViewModel;
             TempData[Constants.MessageViewBagName] = messageViewModel;
@@ -153,15 +147,5 @@
             return RedirectToAction("Index", "Home");
         }
 
-        /// <summary>
-        ///     The on exception.
-        /// </summary>
-        /// <param name="filterContext">
-        ///     The filter context.
-        /// </param>
-        protected override void OnException(ExceptionContext filterContext)
-        {
-            LoggingService.Error(filterContext.Exception);
-        }
     }
 }

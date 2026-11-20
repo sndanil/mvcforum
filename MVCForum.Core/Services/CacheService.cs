@@ -1,37 +1,29 @@
 ﻿namespace MvcForum.Core.Services
 {
     using System;
-    using System.Collections;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Runtime.Caching;
-    using System.Web;
     using Interfaces.Services;
+    using Microsoft.Extensions.Caching.Memory;
     using Models.Enums;
 
     public partial class CacheService : ICacheService
     {
-        #region Long Cache
-
-        private static ObjectCache Cache => MemoryCache.Default;
-
-        private static IDictionaryEnumerator GetCacheToEnumerate()
-        {
-            return (IDictionaryEnumerator) ((IEnumerable) Cache).GetEnumerator();
-        }
+        private static readonly MemoryCache Cache = new MemoryCache(new MemoryCacheOptions());
+        private static readonly List<string> Keys = new List<string>();
+        private static readonly object Gate = new object();
 
         public T Get<T>(string key)
         {
-            var objectToReturn = Cache[key];
-            if (objectToReturn != null)
+            if (Cache.TryGetValue(key, out var objectToReturn) && objectToReturn != null)
             {
-                if (objectToReturn is T)
+                if (objectToReturn is T typed)
                 {
-                    return (T) objectToReturn;
+                    return typed;
                 }
                 try
                 {
-                    return (T) Convert.ChangeType(objectToReturn, typeof(T));
+                    return (T)Convert.ChangeType(objectToReturn, typeof(T));
                 }
                 catch (InvalidCastException)
                 {
@@ -41,95 +33,78 @@
             return default(T);
         }
 
-        /// <summary>
-        ///     Cache objects for a specified amount of time
-        /// </summary>
-        /// <param name="key">The cache key</param>
-        /// <param name="data">Object / Data to cache</param>
-        /// <param name="minutesToCache">How many minutes to cache them for</param>
         public void Set(string key, object data, CacheTimes minutesToCache)
         {
-            if (data != null)
+            if (data == null)
             {
-                var policy = new CacheItemPolicy
+                return;
+            }
+            Cache.Set(key, data, TimeSpan.FromMinutes((int)minutesToCache));
+            lock (Gate)
+            {
+                if (!Keys.Contains(key))
                 {
-                    AbsoluteExpiration = DateTime.UtcNow + TimeSpan.FromMinutes((int)minutesToCache)
-                };
-
-                Cache.Add(new CacheItem(key, data), policy);
+                    Keys.Add(key);
+                }
             }
         }
 
-        public bool IsSet(string key)
-        {
-            return Cache[key] != null;
-        }
+        public bool IsSet(string key) => Cache.TryGetValue(key, out _);
 
         public void Invalidate(string key)
         {
             Cache.Remove(key);
+            lock (Gate)
+            {
+                Keys.Remove(key);
+            }
         }
 
         public void Clear()
         {
-            var keys = new List<string>();
-            var enumerator = GetCacheToEnumerate();
-
-            while (enumerator.MoveNext())
+            List<string> snapshot;
+            lock (Gate)
             {
-                keys.Add(enumerator.Key.ToString());
+                snapshot = Keys.ToList();
+                Keys.Clear();
             }
-
-            foreach (var t in keys)
+            foreach (var key in snapshot)
             {
-                Cache.Remove(t);
+                Cache.Remove(key);
             }
         }
 
         public void ClearStartsWith(string keyStartsWith)
         {
-            var keys = new List<string>();
-            var enumerator = GetCacheToEnumerate();
-
-            while (enumerator.MoveNext())
+            if (!string.IsNullOrEmpty(keyStartsWith))
             {
-                keys.Add(enumerator.Key.ToString());
-            }
-
-            foreach (var t in keys.Where(x => x.StartsWith(keyStartsWith)))
-            {
-                Cache.Remove(t);
+                ClearStartsWith(new List<string> { keyStartsWith });
             }
         }
 
         public void ClearStartsWith(List<string> keysStartsWith)
         {
-            var keys = new List<string>();
-            var enumerator = GetCacheToEnumerate();
-
-            while (enumerator.MoveNext())
+            if (keysStartsWith == null)
             {
-                keys.Add(enumerator.Key.ToString());
+                return;
             }
-            foreach (var keyStartsWith in keysStartsWith)
+            List<string> snapshot;
+            lock (Gate)
             {
-                var startsWith = keyStartsWith;
-                foreach (var t in keys.Where(x => x.StartsWith(startsWith)))
-                {
-                    Cache.Remove(t);
-                }
+                snapshot = Keys.ToList();
+            }
+            foreach (var key in snapshot.Where(key => keysStartsWith.Any(prefix => key.StartsWith(prefix))))
+            {
+                Invalidate(key);
             }
         }
 
-        #endregion
-
-        #region Short Per Request Cache
-
         public T CachePerRequest<T>(string cacheKey, Func<T> getCacheItem)
         {
-            if (HttpContext.Current != null)
+            var http = System.Web.HttpContext.Current;
+            if (http != null)
             {
-                if (!HttpContext.Current.Items.Contains(cacheKey))
+                if (!http.Items.Contains(cacheKey))
                 {
                     var result = getCacheItem();
                     if (result != null)
@@ -139,19 +114,18 @@
                     }
                     return default(T);
                 }
-                return (T)HttpContext.Current.Items[cacheKey];
+                return (T)http.Items[cacheKey];
             }
             return getCacheItem();
         }
 
         public void SetPerRequest(string cacheKey, object objectToCache)
         {
-            if (HttpContext.Current != null)
+            var http = System.Web.HttpContext.Current;
+            if (http != null)
             {
-                HttpContext.Current.Items.Add(cacheKey, objectToCache);
+                http.Items.Add(cacheKey, objectToCache);
             }
         }
-
-        #endregion
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.Areas.Admin.Controllers
+namespace MvcForum.Web.Areas.Admin.Controllers
 {
     using System;
     using System.Collections.Generic;
@@ -6,7 +6,9 @@
     using System.Linq;
     using System.Text;
     using System.Web;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Application.CustomActionResults;
     using Core.Constants;
     using Core.Interfaces;

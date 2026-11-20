@@ -191,7 +191,7 @@
 
         public Activity Add(Activity newActivity)
         {
-            return _context.Activity.Add(newActivity);
+            return _context.Activity.Add(newActivity).Entity;
         }
 
         public Activity Get(Guid id)

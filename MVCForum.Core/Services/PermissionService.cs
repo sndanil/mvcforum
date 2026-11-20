@@ -3,6 +3,7 @@
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Microsoft.EntityFrameworkCore;
     using System.Threading.Tasks;
     using System.Web;
     using Constants;
@@ -62,7 +63,7 @@
         public Permission Add(Permission permission)
         {
             permission.Name = StringUtils.SafePlainText(permission.Name);
-            return _context.Permission.Add(permission);
+            return _context.Permission.Add(permission).Entity;
         }
 
         /// <summary>

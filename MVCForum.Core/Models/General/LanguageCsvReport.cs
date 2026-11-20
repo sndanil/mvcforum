@@ -34,8 +34,8 @@
     /// </summary>
     public class CsvReport
     {
-        public List<CsvErrorWarning> Errors { get; set; }
-        public List<CsvErrorWarning> Warnings { get; set; }
+        public virtual List<CsvErrorWarning> Errors { get; set; }
+        public virtual List<CsvErrorWarning> Warnings { get; set; }
 
         /// <summary>
         /// Constructor

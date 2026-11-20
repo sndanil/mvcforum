@@ -1,13 +1,15 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Text;
     using System.Threading.Tasks;
     using System.Web;
-    using System.Web.Mvc;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Constants;
     using Interfaces;
     using Interfaces.Pipeline;
@@ -356,7 +358,7 @@
             {
                 categories =
                     _context.Category.AsNoTracking()
-                        .Include(x => x.Topics.Select(l => l.LastPost.User))
+                        .Include(x => x.Topics).ThenInclude(l => l.LastPost).ThenInclude(p => p.User)
                         .Include(x => x.ParentCategory)
                         .Where(x => ids.Contains(x.Id))
                         .ToList();

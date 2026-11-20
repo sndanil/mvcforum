@@ -1,7 +1,7 @@
-﻿namespace MvcForum.Plugins.Pipelines.User
+namespace MvcForum.Plugins.Pipelines.User
 {
     using System;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Core.ExtensionMethods;

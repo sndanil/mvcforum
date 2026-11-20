@@ -4,7 +4,7 @@
 
     public class MarkAsSolutionReminder
     {
-        public Topic Topic { get; set; }
+        public virtual Topic Topic { get; set; }
         public int PostCount { get; set; }
     }
 }

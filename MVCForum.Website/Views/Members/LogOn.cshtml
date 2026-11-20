@@ -8,8 +8,6 @@
 
     <div class="col-md-6 col-md-offset-3">
 
-        @Html.Partial("_SocialLoginButtons")
-
         @if (Html.Settings().DisableStandardRegistration != true)
         {
             <div class="mainlogonform">
@@ -23,7 +21,15 @@
 
                     if (Html.Settings().DisableStandardRegistration != true)
                     {
-                        <p class="help-block">@Html.Raw(string.Format(Html.LanguageString("Members.LogOnMessage"), Html.ActionLink(Html.Lang("Members.Register"), "Register")))</p>
+                        <p class="help-block">
+                            @{
+                                var logOnMessage = Html.LanguageString("Members.LogOnMessage") ?? string.Empty;
+                                var logOnParts = logOnMessage.Split(new[] { "{0}" }, StringSplitOptions.None);
+                            }
+                            @logOnParts[0]
+                            @Html.ActionLink(Html.Lang("Members.Register"), "Register")
+                            @(logOnParts.Length > 1 ? logOnParts[1] : string.Empty)
+                        </p>
                     }
 
                     <div class="form-group">

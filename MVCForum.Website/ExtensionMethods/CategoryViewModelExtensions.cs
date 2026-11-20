@@ -1,13 +1,31 @@
-﻿namespace MvcForum.Web.ExtensionMethods
+namespace MvcForum.Web.ExtensionMethods
 {
     using System;
     using System.Collections.Generic;
-    using System.Web.Mvc;
+    using System.Linq;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.AspNetCore.Mvc.Filters;
     using Core.Models.Entities;
     using ViewModels.Admin;
 
     public static class CategoryViewModelExtensions
     {
+        public static List<SelectListItem> ToSelectList(this IEnumerable<Section> sections)
+        {
+            var items = new List<SelectListItem>();
+            if (sections == null)
+            {
+                return items;
+            }
+            items.AddRange(sections.Select(section => new SelectListItem
+            {
+                Text = section.Name,
+                Value = section.Id.ToString()
+            }));
+            return items;
+        }
+
         /// <summary>
         /// Turns a Edit view model into a category
         /// </summary>

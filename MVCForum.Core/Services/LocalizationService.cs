@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Data.SqlTypes;
     using System.Globalization;
     using System.Linq;
@@ -141,7 +141,7 @@
             newLocaleResourceKey = SanitizeLocaleResourceKey(newLocaleResourceKey);
 
             // Add the key
-            var result = _context.LocaleResourceKey.Add(newLocaleResourceKey);
+            var result = _context.LocaleResourceKey.Add(newLocaleResourceKey).Entity;
 
             // Clear hard cache for Languages
             _cacheService.ClearStartsWith(Constants.LocalisationCacheName);

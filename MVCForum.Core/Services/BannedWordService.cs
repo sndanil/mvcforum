@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Constants;
@@ -37,7 +37,7 @@
 
         public BannedWord Add(BannedWord bannedWord)
         {
-            return _context.BannedWord.Add(bannedWord);
+            return _context.BannedWord.Add(bannedWord).Entity;
         }
 
         public void Delete(BannedWord bannedWord)

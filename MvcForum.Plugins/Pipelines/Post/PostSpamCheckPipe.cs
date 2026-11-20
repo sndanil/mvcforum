@@ -1,7 +1,7 @@
-﻿namespace MvcForum.Plugins.Pipelines.Post
+namespace MvcForum.Plugins.Pipelines.Post
 {
     using System;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Core.Constants;

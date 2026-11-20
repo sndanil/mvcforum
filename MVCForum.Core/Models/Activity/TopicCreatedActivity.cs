@@ -6,7 +6,7 @@
 
     public class TopicCreatedActivity : ActivityBase
     {
-        public Topic Topic { get; set; }
+        public virtual Topic Topic { get; set; }
 
         public TopicCreatedActivity(Activity activity, Topic topic)
         {

@@ -9,7 +9,7 @@
         ThemeName = themeName,
         ThemePath = string.Concat(ForumConfiguration.Instance.ThemeRootFolder, themeName)
     };
-    TempData[Constants.GlobalClass] = Convert.ToBoolean(PageData[Constants.IsMobileDevice]) ? "mobile" : "desktop";
+    TempData[Constants.GlobalClass] = Convert.ToBoolean(ViewData[Constants.IsMobileDevice]) ? "mobile" : "desktop";
     TempData[Constants.CurrentAction] = ViewContext.RouteData.GetRequiredString("action").ToLower();
     TempData[Constants.CurrentController] = ViewContext.RouteData.GetRequiredString("controller").ToLower();
 }
@@ -20,7 +20,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title</title>
     <meta name="description" content="@ViewBag.MetaDesc" />
-    <meta property="og:url" content="@HttpContext.Current.Request.Url.AbsoluteUri" />
+    <meta property="og:url" content="@Context.Request.GetEncodedUrl()" />
     <meta property="og:description" content="@ViewBag.MetaDesc" />
     <meta property="og:title" content="@ViewBag.Title" />
     <meta property="og:site_name" content="@Html.Settings().ForumName" />

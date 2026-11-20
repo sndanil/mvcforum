@@ -1,8 +1,8 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
+    using Microsoft.EntityFrameworkCore;
     using System.Linq;
     using System.Threading.Tasks;
     using Interfaces;
@@ -33,7 +33,7 @@
         public UploadedFile Add(UploadedFile uploadedFile)
         {
             uploadedFile.DateCreated = DateTime.UtcNow;
-            return _context.UploadedFile.Add(uploadedFile);
+            return _context.UploadedFile.Add(uploadedFile).Entity;
         }
 
         public void Delete(UploadedFile uploadedFile)
