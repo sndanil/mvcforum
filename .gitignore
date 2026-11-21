@@ -269,3 +269,7 @@ __pycache__/
 /MVCForum.Website/App_Data/Plugins/MvcForum.Plugins.dll
 /.vs/config/applicationhost.config
 /.vs/config/applicationhost.config
+/.tools/**
+/tools/**
+/start.ps1
+/start.cmd
