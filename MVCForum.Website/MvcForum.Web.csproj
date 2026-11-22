@@ -20,6 +20,7 @@
     <Compile Remove="Application\RouteHandlers\**" />
     <Compile Remove="Application\ViewEngine\ForumViewEngine.cs" />
     <Content Remove="compilerconfig.json" />
+    <None Update="Content\**\*;Themes\**\*;Scripts\**\*;Installer\**\*;App_Data\**\*" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Microsoft.AspNetCore.Authorization" />

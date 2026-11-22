@@ -213,7 +213,7 @@ namespace MvcForum.Web.Application
 
         public static string ReturnBadgeUrl(string badgeFile)
         {
-            return string.Concat("~/content/badges/", badgeFile);
+            return string.Concat("~/Content/badges/", badgeFile);
         }
 
         #endregion

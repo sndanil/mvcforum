@@ -23,8 +23,9 @@ namespace MvcForum.Web
     using Microsoft.AspNetCore.Authentication;
     using Microsoft.AspNetCore.Authentication.Cookies;
     using Microsoft.AspNetCore.Builder;
-    using Microsoft.AspNetCore.Http;
-    using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Http;
+            using Microsoft.AspNetCore.HttpOverrides;
+            using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.FileProviders;
@@ -39,6 +40,10 @@ namespace MvcForum.Web
             var connectionString = builder.Configuration.GetConnectionString("MVCForumContext");
 
             builder.Services.AddHttpContextAccessor();
+            builder.Services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+            });
             builder.Services.AddMemoryCache();
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession();
@@ -86,9 +91,18 @@ namespace MvcForum.Web
                 HttpContextBridge.AspNetCore?.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme).GetAwaiter().GetResult();
             };
 
+            app.UseForwardedHeaders();
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler(errorApp =>
+                {
+                    errorApp.Run(async context =>
+                    {
+                        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                        context.Response.ContentType = "text/html; charset=utf-8";
+                        await context.Response.WriteAsync("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Error</title></head><body><p>Sorry, an error occurred.</p></body></html>");
+                    });
+                });
             }
             app.UseMiddleware<ImageResizeMiddleware>(app.Environment.ContentRootPath);
             MapStatic(app, "Content", "/content");

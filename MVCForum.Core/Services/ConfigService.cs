@@ -17,7 +17,7 @@
             _cacheService = cacheService;
         }
 
-        private static string EmoticonImageFolder => VirtualPathUtility.ToAbsolute("~/content/images/emoticons/");
+        private static string EmoticonImageFolder => VirtualPathUtility.ToAbsolute("~/Content/Images/emoticons/");
 
         #region Emoticons
 
