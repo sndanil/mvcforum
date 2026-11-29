@@ -56,14 +56,14 @@ namespace MvcForum.Core.Services
         public Dictionary<Permission, GlobalPermissionForRole> GetAll(MembershipRole role)
         {
 
-                var catRowList = _context.GlobalPermissionForRole.AsNoTracking().Include(x => x.MembershipRole).Where(x => x.MembershipRole.Id == role.Id).ToList();
+                var catRowList = _context.GlobalPermissionForRole.AsNoTracking().Include(x => x.MembershipRole).Include(x => x.Permission).Where(x => x.MembershipRole.Id == role.Id).ToList();
                 return catRowList.ToDictionary(catRow => catRow.Permission);
        
         }
 
         public Dictionary<Permission, GlobalPermissionForRole> GetAll()
         {
-                var catRowList = _context.GlobalPermissionForRole.AsNoTracking().Include(x => x.MembershipRole).ToList();
+                var catRowList = _context.GlobalPermissionForRole.AsNoTracking().Include(x => x.MembershipRole).Include(x => x.Permission).ToList();
                 return catRowList.ToDictionary(catRow => catRow.Permission);   
         }
 

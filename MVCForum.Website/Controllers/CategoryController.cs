@@ -142,9 +142,15 @@ namespace MvcForum.Web.Controllers
         {
             var viewModel = new List<CategoryViewModel>();
 
-            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService);
+            // без removeTracking: подписки подтягиваются лениво, у отсоединённой сущности их нет
+            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService, false);
+            if (loggedOnReadOnlyUser == null)
+            {
+                return PartialView(viewModel);
+            }
+
             var loggedOnUsersRole = loggedOnReadOnlyUser.GetRole(RoleService);
-            var categories = loggedOnReadOnlyUser.CategoryNotifications.Select(x => x.Category);
+            var categories = loggedOnReadOnlyUser.CategoryNotifications.Select(x => x.Category).ToList();
             foreach (var category in categories)
             {
                 var permissionSet = RoleService.GetPermissions(category, loggedOnUsersRole);

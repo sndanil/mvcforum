@@ -58,7 +58,12 @@ namespace MvcForum.Web.Controllers
         [Authorize]
         public virtual PartialViewResult TopicsMemberHasPostedIn(int? p)
         {
-            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService);
+            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService, false);
+            if (loggedOnReadOnlyUser == null)
+            {
+                return PartialView("TopicsMemberHasPostedIn", new PostedInViewModel());
+            }
+
             var loggedOnloggedOnUsersRole = loggedOnReadOnlyUser.GetRole(RoleService);
 
             var allowedCategories = _categoryService.GetAllowedCategories(loggedOnloggedOnUsersRole);
@@ -96,7 +101,13 @@ namespace MvcForum.Web.Controllers
         {
             var viewModel = new List<TopicViewModel>();
 
-            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService);
+            // без removeTracking: подписки подтягиваются лениво, у отсоединённой сущности их нет
+            var loggedOnReadOnlyUser = User.GetMembershipUser(MembershipService, false);
+            if (loggedOnReadOnlyUser == null)
+            {
+                return PartialView(viewModel);
+            }
+
             var loggedOnloggedOnUsersRole = loggedOnReadOnlyUser.GetRole(RoleService);
 
 
