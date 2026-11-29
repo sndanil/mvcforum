@@ -322,7 +322,9 @@ namespace MvcForum.Core.Services
                 .Include(x => x.Poll)
                 .Include(x => x.Tags)
                 .Where(x => x.Pending != true && allowedCatIds.Contains(x.Category.Id))
-                .OrderByDescending(x => x.LastPost.DateCreated);
+                // важные (закреплённые) темы всегда идут первыми, как на старом сайте
+                .OrderByDescending(x => x.IsSticky)
+                .ThenByDescending(x => x.LastPost.DateCreated);
 
             // Return a paged list
             return await PaginatedList<Topic>.CreateAsync(query.AsNoTracking(), pageIndex, pageSize);

@@ -382,17 +382,21 @@ namespace MvcForum.Core.Services
         {
             slug = StringUtils.SafePlainText(slug);
 
-            var cat = (from category in _context.Category.AsNoTracking()
-                where category.Slug == slug
-                select new CategoryWithSubCategories
-                {
-                    Category = category,
-                    SubCategories = from cats in _context.Category
-                        where cats.ParentCategory.Id == category.Id
-                        select cats
-                }).FirstOrDefault();
+            // EF Core не умеет проект IQueryable в проекции (в отличие от EF6),
+            // поэтому категорию и подкатегории читаем двумя запросами.
+            var category = _context.Category.AsNoTracking().FirstOrDefault(x => x.Slug == slug);
+            if (category == null)
+                return null;
 
-            return cat;
+            var subCategories = _context.Category.AsNoTracking()
+                .Where(x => x.ParentCategory.Id == category.Id)
+                .ToList();
+
+            return new CategoryWithSubCategories
+            {
+                Category = category,
+                SubCategories = subCategories
+            };
         }
 
         /// <summary>

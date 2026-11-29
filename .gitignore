@@ -273,3 +273,19 @@ __pycache__/
 /tools/**
 /start.ps1
 /start.cmd
+
+# --- Сборка и запуск на Linux (добавлено 29.11.2026) ---
+
+# каталоги публикации: собираются заново, ~250 МБ, в репозитории не нужны
+/publish-linux/
+/publish-migrator/
+/publish-*/
+
+# сгенерированные бандлы статики (пересоздаются при запуске)
+/MVCForum.Website/Content/cache/*
+
+# утилита переноса MSSQL -> PostgreSQL: исходники нужны, артефакты - нет
+!/tools/ForumMigrator/
+!/tools/ForumMigrator/**
+/tools/ForumMigrator/bin/
+/tools/ForumMigrator/obj/

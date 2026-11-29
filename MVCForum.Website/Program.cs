@@ -42,7 +42,7 @@ using Microsoft.AspNetCore.Http;
             builder.Services.AddHttpContextAccessor();
             builder.Services.Configure<ForwardedHeadersOptions>(options =>
             {
-                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
             });
             builder.Services.AddMemoryCache();
             builder.Services.AddDistributedMemoryCache();
