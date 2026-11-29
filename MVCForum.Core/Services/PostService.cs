@@ -240,8 +240,19 @@ namespace MvcForum.Core.Services
             foreach (var term in splitSearch)
             {
                 var sTerm = term.Trim();
-                //query = query.Where(x => x.PostContent.ToUpper().Contains(sTerm) || x.SearchField.ToUpper().Contains(sTerm));
-                postFilter = postFilter.Or(x => x.PostContent.ToUpper().Contains(sTerm) || x.IsTopicStarter && x.Topic.Name.ToUpper().Contains(sTerm));
+                if (string.IsNullOrEmpty(sTerm))
+                {
+                    continue;
+                }
+
+                // LIKE по citext: сравнение регистронезависимое. Раньше здесь было
+                // ToUpper().Contains(term), а терм уже приведён к нижнему регистру в
+                // ReturnSearchString — в PostgreSQL это не находило ничего.
+                var pattern = $"%{sTerm}%";
+                // lower(...) LIKE: сравнение регистронезависимое и попадает в trigram-индекс
+                postFilter = postFilter.Or(x =>
+                    EF.Functions.Like(x.PostContent.ToLower(), pattern) ||
+                    (x.IsTopicStarter && EF.Functions.Like(x.Topic.Name.ToLower(), pattern)));
             }
 
             // Add the predicate builder to the query
@@ -254,7 +265,9 @@ namespace MvcForum.Core.Services
             var results = query
                 .OrderByDescending(x => x.DateCreated);
 
-            return await PaginatedList<Post>.CreateAsync(results.AsNoTracking(), pageIndex, pageSize);
+            // без AsNoTracking: представление результатов поиска обращается к ParentTopic.User,
+            // Tags и Files, которые подгружаются лениво
+            return await PaginatedList<Post>.CreateAsync(results, pageIndex, pageSize);
         }
 
         /// <summary>
