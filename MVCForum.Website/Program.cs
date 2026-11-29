@@ -21,6 +21,7 @@ namespace MvcForum.Web
     using Hangfire;
     using Hangfire.PostgreSql;
     using Microsoft.AspNetCore.Authentication;
+    using Microsoft.AspNetCore.DataProtection;
     using Microsoft.AspNetCore.Authentication.Cookies;
     using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -44,6 +45,10 @@ using Microsoft.AspNetCore.Http;
             {
                 options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
             });
+            // ключи вне каталога приложения: деплой не должен разлогинивать пользователей
+            builder.Services.AddDataProtection()
+                .PersistKeysToFileSystem(new DirectoryInfo(
+                    builder.Configuration["DataProtection:KeysPath"] ?? "/var/lib/mvcforum/keys"));
             builder.Services.AddMemoryCache();
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession();

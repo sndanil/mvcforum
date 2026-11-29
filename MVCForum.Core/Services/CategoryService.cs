@@ -150,7 +150,8 @@ namespace MvcForum.Core.Services
         /// <inheritdoc />
         public IEnumerable<CategorySummary> GetAllMainCategoriesInSummary()
         {
-            return _context.Category.AsNoTracking()
+            // без AsNoTracking: в представлении дергается LatestTopic.User через lazy loading
+            return _context.Category
                 .Include(x => x.ParentCategory)
                 .Include(x => x.Section)
                 .Where(cat => cat.ParentCategory == null)
@@ -168,7 +169,8 @@ namespace MvcForum.Core.Services
         /// <inheritdoc />
         public ILookup<Guid, CategorySummary> GetAllMainCategoriesInSummaryGroupedBySection()
         {
-            return _context.Category.AsNoTracking()
+            // без AsNoTracking: в представлении дергается LatestTopic.User через lazy loading
+            return _context.Category
                 .Include(x => x.ParentCategory)
                 .Include(x => x.Section)
                 .Where(x => x.ParentCategory == null && x.Section != null)

@@ -1,4 +1,4 @@
-﻿@using MvcForum.Core.Models.General
+@using MvcForum.Core.Models.General
 @using MvcForum.Web.Application.ExtensionMethods
 
 @{
@@ -28,8 +28,8 @@
     @RenderSection("SocialMeta", false)
     @ViewBag.Canonical
     @Html.Partial("_StyleSheets", theme)
-    <link rel="shortcut icon" href="@Url.Content($"{theme.ThemePath}/content/images/favicon.ico")">
-    <link rel="apple-touch-icon-precomposed" href="@Url.Content($"{theme.ThemePath}/content/images/apple-touch-icon-57-precomposed.png")">
+    <link rel="shortcut icon" href="@Url.Content($"{theme.ThemePath}/Content/Images/favicon.ico")">
+    <link rel="apple-touch-icon-precomposed" href="@Url.Content($"{theme.ThemePath}/Content/Images/apple-touch-icon-57-precomposed.png")">
     @Html.Partial("_JavaScript", theme)
     @RenderSection("Header", false)
     @if (!string.IsNullOrEmpty(Html.Settings().CustomHeaderCode))
@@ -72,7 +72,7 @@
                         <span class="icon-bar"></span>
                     </button>
                     <a class="navbar-brand" href="@Url.Action("Index", "Home")">
-                        <img src="@Url.Content($"{theme.ThemePath}/content/images/logo.png")" alt="@Html.Lang("Site.MvcForum")" class="logoimg"/>                        
+                        <img src="@Url.Content($"{theme.ThemePath}/Content/Images/logo.png")" alt="@Html.Lang("Site.MvcForum")" class="logoimg"/>                        
                     </a>
                 </div>
 
