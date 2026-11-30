@@ -1,0 +1,107 @@
+/* Подсветка решения темы и выделенных сообщений */
+
+.post.solution-true {
+    box-shadow: inset 4px 0 0 #2abd54;
+    background: rgba(42, 189, 84, 0.06);
+}
+
+.post.highlight-1 {
+    box-shadow: inset 4px 0 0 #f0a43a;
+    background: rgba(240, 164, 58, 0.06);
+}
+
+.post.highlight-2 {
+    box-shadow: inset 4px 0 0 #d9534f;
+    background: rgba(217, 83, 79, 0.06);
+}
+
+.postbadge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+    vertical-align: middle;
+}
+
+.postbadge-solution {
+    background: #2abd54;
+}
+
+.postbadge-update {
+    background: #f0a43a;
+}
+
+.postbadge-important {
+    background: #d9534f;
+}
+
+.postversion {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border: 1px solid #cfd8e3;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 16px;
+    color: #5a6b80;
+    vertical-align: middle;
+}
+
+/* Блок «Обновления в теме» */
+.topicupdates {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border: 1px solid #e3e8ee;
+    border-radius: 4px;
+    background: #f7f9fc;
+}
+
+.topicupdates-title {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.topicupdates ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topicupdates li {
+    margin: 3px 0;
+    font-size: 13px;
+}
+
+.topicupdates-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 7px;
+    border-radius: 9px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.topicupdates-type-1 .topicupdates-badge {
+    background: #f0a43a;
+}
+
+.topicupdates-type-2 .topicupdates-badge {
+    background: #d9534f;
+}
+
+.topicupdates-meta {
+    margin-left: 6px;
+    color: #8b97a5;
+}
+
+.gotosolution {
+    margin-left: 8px;
+    font-size: 12px;
+}

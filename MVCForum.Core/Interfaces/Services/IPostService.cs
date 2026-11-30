@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Interfaces.Services
+namespace MvcForum.Core.Interfaces.Services
 {
     using System;
     using System.Collections.Generic;
@@ -13,6 +13,21 @@
     {
         Post SanitizePost(Post post);
         Post GetTopicStarterPost(Guid topicId);
+
+        /// <summary>
+        /// Возвращает сообщение, отмеченное решением темы (или null).
+        /// </summary>
+        Post GetSolutionPost(Guid topicId);
+
+        /// <summary>
+        /// Номер страницы темы, на которой находится сообщение (при стандартной сортировке).
+        /// </summary>
+        int GetPostPageNumber(Guid topicId, Guid postId, int pageSize);
+
+        /// <summary>
+        /// Выделенные администратором сообщения темы.
+        /// </summary>
+        IList<Post> GetHighlightedPosts(Guid topicId);
         IEnumerable<Post> GetAll(List<Category> allowedCategories);
         IList<Post> GetLowestVotedPost(int amountToTake);
         IList<Post> GetHighestVotedPost(int amountToTake);

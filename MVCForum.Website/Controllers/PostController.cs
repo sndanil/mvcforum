@@ -204,6 +204,24 @@ namespace MvcForum.Web.Controllers
 
             return Redirect(post.Topic.NiceUrl + "#postcontent-" + post.Id);
         }
+        /// <summary>
+        /// Циклически переключает выделение сообщения: нет → обновление → важно → нет.
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = Constants.AdminRoleName)]
+        public virtual ActionResult CycleHighlight(Guid id)
+        {
+            var post = _postService.Get(id);
+            if (post == null)
+            {
+                return NotFound();
+            }
+
+            post.Highlight = post.Highlight >= 2 ? 0 : post.Highlight + 1;
+            Context.SaveChanges();
+
+            return Redirect(post.Topic.NiceUrl + "#postcontent-" + post.Id);
+        }
         public virtual ActionResult Report(Guid id)
         {
             if (SettingsService.GetSettings().EnableSpamReporting)

@@ -1,3 +1,4 @@
+@using MvcForum.Web.Application.Helpers
 @using MvcForum.Core.ExtensionMethods
 @using MvcForum.Web.Application.ExtensionMethods
 @using MvcForum.Web.ViewModels.Post
@@ -9,7 +10,7 @@
     var downVotes = Model.Votes.Where(x => x.Amount < 0).ToList();
     var upVotes = Model.Votes.Where(x => x.Amount > 0).ToList();
 }
-<div class="post solution-@Model.Post.IsSolution.ToString().ToLower() post-@postId" data-id="@postId">
+<div class="post solution-@Model.Post.IsSolution.ToString().ToLower() highlight-@Model.Post.Highlight post-@postId" data-id="@postId">
 
     <div class="rowcreater hidden-xs">
         <a id="comment-@postId"></a>
@@ -103,6 +104,16 @@
                                 @Html.Hidden("id", Model.Post.Id)
                             }
                         </li>
+                        <li>
+                            @using (Html.BeginForm("CycleHighlight", "Post", FormMethod.Post, new { @class = "form-login" }))
+                            {
+                                <button class="btn-mvc btn-mvc-small btn-mvc-fullwidth postcollapse-admin" type="submit"
+                                        title="@(Model.Post.Highlight == 0 ? "Выделить сообщение: обновление или важное" : Model.Post.Highlight == 1 ? "Сейчас выделено как обновление. Нажмите — станет «Важно»" : "Сейчас выделено как важное. Нажмите — снять выделение")">
+                                    @(Model.Post.Highlight == 0 ? "Выделить" : Model.Post.Highlight == 1 ? "Обновление" : "Важно")
+                                </button>
+                                @Html.Hidden("id", Model.Post.Id)
+                            }
+                        </li>
                     }
                     @if ((Model.Post.User.Id == loggedOnUserId && Model.Post.User.DisableFileUploads != true || User.IsInRole(Constants.AdminRoleName)) && Model.Permissions[ForumConfiguration.Instance.PermissionAttachFiles].IsTicked)
             {
@@ -145,9 +156,27 @@
                 </span>
             </div>
 
+                @if (Model.ParentTopic.Solved && Model.Post.IsSolution)
+                {
+                    <span class="postbadge postbadge-solution" title="Сообщение, отмеченное решением темы">Решение</span>
+                }
+                @if (Model.Post.Highlight == 1)
+                {
+                    <span class="postbadge postbadge-update" title="Сообщение выделено администратором как обновление">Обновление</span>
+                }
+                else if (Model.Post.Highlight == 2)
+                {
+                    <span class="postbadge postbadge-important" title="Сообщение выделено администратором как важное">Важно</span>
+                }
+                @{
+                    var postVersion = VersionHelper.FindVersion(Model.Post.PostContent);
+                }
+                @if (!string.IsNullOrEmpty(postVersion))
+                {
+                    <span class="postversion" title="Версия, найденная в тексте сообщения">версия @postVersion</span>
+                }
             <div id="postcontent-@postId" class="postcontent" data-post-id="@postId" data-expanded="@Model.Post.AlwaysExpanded.ToString().ToLower()">
                 <p>@Html.Raw(Model.Post.PostContent.ConvertPostContent())</p>
-
                 @if (Html.Settings().EnableSignatures && !string.IsNullOrEmpty(Model.Post.User.Signature))
                 {
                     <div class="userpostsignature">@Html.Raw(Model.Post.User.Signature.ConvertPostContent())</div>

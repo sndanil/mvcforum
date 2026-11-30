@@ -95,6 +95,45 @@ namespace MvcForum.Core.Services
                             .FirstOrDefault(x => x.Topic.Id == topicId && x.IsTopicStarter);
         }
 
+        /// <inheritdoc />
+        public Post GetSolutionPost(Guid topicId)
+        {
+            return _context.Post
+                .Include(x => x.User)
+                .FirstOrDefault(x => x.Topic.Id == topicId && x.IsSolution);
+        }
+
+        /// <inheritdoc />
+        public int GetPostPageNumber(Guid topicId, Guid postId, int pageSize)
+        {
+            if (pageSize <= 0 || pageSize == int.MaxValue)
+            {
+                return 1;
+            }
+
+            var dateCreated = _context.Post
+                .Where(x => x.Id == postId)
+                .Select(x => x.DateCreated)
+                .FirstOrDefault();
+
+            if (dateCreated == default(DateTime))
+            {
+                return 1;
+            }
+
+            var postsBefore = _context.Post.Count(x => x.Topic.Id == topicId && x.DateCreated < dateCreated);
+            return (postsBefore / pageSize) + 1;
+        }
+
+        /// <inheritdoc />
+        public IList<Post> GetHighlightedPosts(Guid topicId)
+        {
+            return _context.Post
+                .Include(x => x.User)
+                .Where(x => x.Topic.Id == topicId && x.Highlight > 0)
+                .OrderBy(x => x.DateCreated)
+                .ToList();
+        }
         /// <summary>
         /// Return all posts
         /// </summary>

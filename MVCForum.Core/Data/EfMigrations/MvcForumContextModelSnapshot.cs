@@ -745,6 +745,9 @@ namespace MvcForum.Core.Data.EfMigrations
                     b.Property<bool?>("FlaggedAsSpam")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("Highlight")
+                        .HasColumnType("integer");
+
                     b.Property<Guid?>("InReplyTo")
                         .HasColumnType("uuid");
 

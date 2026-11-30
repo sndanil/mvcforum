@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.ViewModels.Topic
+namespace MvcForum.Web.ViewModels.Topic
 {
     using System;
     using System.Collections.Generic;
@@ -49,5 +49,10 @@
 
         // Misc
         public bool ShowUnSubscribedLink { get; set; }
+
+        // Solution / highlighted posts
+        public Guid? SolutionPostId { get; set; }
+        public int SolutionPostPage { get; set; }
+        public List<PostHighlightItem> Highlights { get; set; }
     }
 }

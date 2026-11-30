@@ -1,4 +1,4 @@
-﻿@using MvcForum.Core.Models.Enums
+@using MvcForum.Core.Models.Enums
 @using MvcForum.Core.Utilities
 @using MvcForum.Web.Application.ExtensionMethods
 @using MvcForum.Web.ViewModels
@@ -103,7 +103,13 @@
 
             @if (Model.Topic.Solved)
             {
-                <li><span class="glyphicon glyphicon glyphicon-ok green-colour" aria-hidden="true"></span> @Html.Lang("Topic.IsSolved")</li>
+                <li>
+                    <span class="glyphicon glyphicon glyphicon-ok green-colour" aria-hidden="true"></span> @Html.Lang("Topic.IsSolved")
+                    @if (Model.SolutionPostId != null)
+                    {
+                        <a class="gotosolution" href="@(Model.Topic.NiceUrl)@(Model.SolutionPostPage > 1 ? "?p=" + Model.SolutionPostPage : "")#postcontent-@Model.SolutionPostId">к решению</a>
+                    }
+                </li>
             }
 
         </ul>
@@ -114,6 +120,24 @@
     {
         // Show the poll if there is one
         Html.RenderPartial("_Poll", Model.Poll);
+    }
+
+    @if (Model.Highlights != null && Model.Highlights.Any())
+    {
+        <div class="topicupdates">
+            <div class="topicupdates-title">Обновления в теме</div>
+            <ul>
+                @foreach (var item in Model.Highlights)
+                {
+                    var pageQuery = item.Page > 1 ? "?p=" + item.Page : "";
+                    <li class="topicupdates-item topicupdates-type-@item.Type">
+                        <span class="topicupdates-badge">@(item.Type == 2 ? "Важно" : "Обновление")</span>
+                        <a href="@(Model.Topic.NiceUrl)@pageQuery#postcontent-@item.PostId">@(string.IsNullOrEmpty(item.Version) ? (string.IsNullOrEmpty(item.UserName) ? "Сообщение" : item.UserName) : "версия " + item.Version)</a>
+                        <span class="topicupdates-meta">@item.UserName, @DatesUi.GetPrettyDate(item.DateCreated.ToString())</span>
+                    </li>
+                }
+            </ul>
+        </div>
     }
 
     <div class="topicstarterpost">

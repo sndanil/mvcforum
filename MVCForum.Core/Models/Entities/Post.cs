@@ -25,6 +25,11 @@ namespace MvcForum.Core.Models.Entities
         /// Сообщение всегда показывается развёрнутым (флаг ставит администратор).
         /// </summary>
         public bool AlwaysExpanded { get; set; }
+
+        /// <summary>
+        /// Выделение сообщения администратором: 0 — обычное, 1 — обновление, 2 — важно.
+        /// </summary>
+        public int Highlight { get; set; }
         public bool? FlaggedAsSpam { get; set; }
         public string IpAddress { get; set; }
         public bool? Pending { get; set; }

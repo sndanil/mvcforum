@@ -16,6 +16,7 @@ namespace MvcForum.Web.Controllers
     using Core.Models.Enums;
     using Core.Models.General;
     using Core.Utilities;
+    using Application.Helpers;
     using ViewModels;
     using ViewModels.Breadcrumb;
     using ViewModels.ExtensionMethods;
@@ -661,6 +662,31 @@ namespace MvcForum.Web.Controllers
                 var viewModel = ViewModelMapping.CreateTopicViewModel(topic, permissions, posts, postIds,
                     starterPost, posts.PageIndex, posts.TotalCount, posts.TotalPages, loggedOnReadOnlyUser,
                     settings, _notificationService, _pollService, votes, favourites, true);
+                // Решение темы — чтобы показать «Перейти к решению»
+                if (topic.Solved)
+                {
+                    var solutionPost = _postService.GetSolutionPost(topic.Id);
+                    if (solutionPost != null)
+                    {
+                        viewModel.SolutionPostId = solutionPost.Id;
+                        viewModel.SolutionPostPage = _postService.GetPostPageNumber(topic.Id, solutionPost.Id, amountPerPage);
+                    }
+                }
+
+                // Выделенные администратором сообщения (обновления / важное)
+                var highlightedPosts = _postService.GetHighlightedPosts(topic.Id);
+                if (highlightedPosts != null && highlightedPosts.Any())
+                {
+                    viewModel.Highlights = highlightedPosts.Select(x => new PostHighlightItem
+                    {
+                        PostId = x.Id,
+                        Type = x.Highlight,
+                        UserName = x.User != null ? x.User.UserName : null,
+                        DateCreated = x.DateCreated,
+                        Version = VersionHelper.FindVersion(x.PostContent),
+                        Page = _postService.GetPostPageNumber(topic.Id, x.Id, amountPerPage)
+                    }).ToList();
+                }
 
                 // If there is a quote querystring
                 var quote = Request["quote"];

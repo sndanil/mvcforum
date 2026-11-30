@@ -631,3 +631,29 @@ html[data-theme="dark"] .pagination > li > a:focus,
 html[data-theme="dark"] .pagination > li > span:hover {
     color: #ffffff;
 }
+/* подсветка решения и выделенных сообщений */
+html[data-theme="dark"] .post.solution-true {
+    background: rgba(42, 189, 84, 0.10);
+}
+
+html[data-theme="dark"] .post.highlight-1 {
+    background: rgba(240, 164, 58, 0.08);
+}
+
+html[data-theme="dark"] .post.highlight-2 {
+    background: rgba(217, 83, 79, 0.08);
+}
+
+html[data-theme="dark"] .topicupdates {
+    background: #1b2128;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .postversion {
+    border-color: #39434f;
+    color: #a9b6c6;
+}
+
+html[data-theme="dark"] .gotosolution {
+    color: #7fe0a0;
+}
