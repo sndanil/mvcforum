@@ -1,0 +1,408 @@
+/* Тёмная тема.
+   Включается атрибутом data-theme="dark" на <html> (его ставит скрипт до отрисовки).
+   Все правила с префиксом html[data-theme="dark"], чтобы перебивать тему Metro. */
+
+html[data-theme="dark"] {
+    --dark-bg: #14181d;
+    --dark-surface: #1b2128;
+    --dark-surface-2: #232b34;
+    --dark-border: #2c3540;
+    --dark-text: #d7dde5;
+    --dark-muted: #8b97a5;
+    --dark-link: #7fb3ff;
+    --dark-accent: #2abd54;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] a,
+html[data-theme="dark"] a:visited {
+    color: var(--dark-link);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] hr {
+    border-color: var(--dark-border);
+}
+
+/* ---------- шапка ---------- */
+
+html[data-theme="dark"] .navbar-default {
+    background: #1a222c;
+    border-bottom: 1px solid var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a,
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a:visited,
+html[data-theme="dark"] .navbar-default .navbar-brand {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a:hover,
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a:focus {
+    color: #ffffff;
+    background: var(--dark-surface-2);
+}
+
+html[data-theme="dark"] .navbar-default .navbar-nav > .open > a,
+html[data-theme="dark"] .navbar-default .navbar-nav > .open > a:visited,
+html[data-theme="dark"] .navbar-default .navbar-nav > .open > a:hover {
+    background: var(--dark-surface-2);
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .content-strip {
+    background: var(--dark-surface);
+    border-bottom: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] .content-strip ul li a,
+html[data-theme="dark"] .content-strip ul li a:visited {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .content-strip ul li a:hover {
+    color: #ffffff;
+}
+
+/* ---------- панели, блоки ---------- */
+
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .panel-mvc,
+html[data-theme="dark"] .well,
+html[data-theme="dark"] .thumbnail,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .sidebox,
+html[data-theme="dark"] .widgetright,
+html[data-theme="dark"] .widgetleft {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .panel-mvc {
+    border: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] .panel-mvc > .panel-heading,
+html[data-theme="dark"] .panel-default > .panel-heading,
+html[data-theme="dark"] .panel-heading {
+    background: var(--dark-surface-2);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .post {
+    border-top-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .topicrow {
+    border-bottom: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] .topicrow:hover,
+html[data-theme="dark"] .topicrow:focus {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .topicrow p.category,
+html[data-theme="dark"] .topicrow p.category a,
+html[data-theme="dark"] .topicrow p.category a:visited {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .mainheading h2,
+html[data-theme="dark"] .mainheading h3,
+html[data-theme="dark"] .categoryrow h2 {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .categoryrow,
+html[data-theme="dark"] .categoryrowfooter {
+    border-color: var(--dark-border);
+}
+
+/* ---------- таблицы ---------- */
+
+html[data-theme="dark"] .table > thead > tr > th,
+html[data-theme="dark"] .table > tbody > tr > th,
+html[data-theme="dark"] .table > tfoot > tr > th {
+    background: var(--dark-surface-2);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .table > tbody > tr > td,
+html[data-theme="dark"] .table > tbody > tr > th {
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .table > tbody > tr:nth-child(odd) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+    background: var(--dark-surface);
+}
+
+/* ---------- формы ---------- */
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: var(--dark-surface-2);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .form-control::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .form-control:focus {
+    border-color: var(--dark-link);
+    box-shadow: 0 0 0 2px rgba(127, 179, 255, 0.2);
+}
+
+html[data-theme="dark"] .btn-mvc,
+html[data-theme="dark"] .btn-mvc:visited,
+html[data-theme="dark"] .btn-default {
+    background: var(--dark-surface-2);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .btn-mvc:hover,
+html[data-theme="dark"] .btn-mvc:focus,
+html[data-theme="dark"] .btn-default:hover,
+html[data-theme="dark"] .btn-default:focus {
+    background: #2b3542;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .postcollapse-toggle,
+html[data-theme="dark"] .postcollapse-toolbar button {
+    background: var(--dark-surface-2);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .postcollapse-toggle:hover,
+html[data-theme="dark"] .postcollapse-toggle:focus,
+html[data-theme="dark"] .postcollapse-toolbar button:hover,
+html[data-theme="dark"] .postcollapse-toolbar button:focus {
+    background: #2b3542;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .postcontent.is-collapsible::after {
+    background: linear-gradient(to bottom, rgba(20, 24, 29, 0), var(--dark-bg));
+}
+
+/* ---------- навигация, крошки, пагинация ---------- */
+
+html[data-theme="dark"] .breadcrumb {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .breadcrumb > li > a {
+    color: var(--dark-link);
+}
+
+html[data-theme="dark"] .pagination > li > a,
+html[data-theme="dark"] .pagination > li > span {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .pagination > li > a:hover,
+html[data-theme="dark"] .pagination > li > a:focus {
+    background: var(--dark-surface-2);
+}
+
+html[data-theme="dark"] .pagination > .active > a,
+html[data-theme="dark"] .pagination > .active > span {
+    background: #3d6fa8;
+    border-color: #3d6fa8;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .pager li > a,
+html[data-theme="dark"] .pager li > span {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .dropdown-menu > li > a {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .dropdown-menu > li > a:hover,
+html[data-theme="dark"] .dropdown-menu > li > a:focus {
+    background: var(--dark-surface-2);
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dropdown-menu .divider {
+    background: var(--dark-border);
+}
+
+html[data-theme="dark"] .label-default,
+html[data-theme="dark"] .badge {
+    background: var(--dark-surface-2);
+    color: var(--dark-text);
+}
+
+/* ---------- код, цитаты, подсветка поиска ---------- */
+
+html[data-theme="dark"] code,
+html[data-theme="dark"] pre,
+html[data-theme="dark"] .highlight {
+    background: #10151a;
+    border-color: var(--dark-border);
+    color: #c9d4e0;
+}
+
+html[data-theme="dark"] pre {
+    border: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] blockquote {
+    border-left-color: var(--dark-border);
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] mark {
+    background: #6b5a1a;
+    color: #fff3c4;
+}
+
+/* ---------- кнопка переключения темы ---------- */
+
+html[data-theme="dark"] .theme-toggle {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .theme-toggle:focus {
+    color: #ffffff;
+}
+/* ---------- метки: у них свой синий фон, текст должен остаться белым ---------- */
+
+html[data-theme="dark"] span.tag a,
+html[data-theme="dark"] span.tag a:visited,
+html[data-theme="dark"] .tagCloud a,
+html[data-theme="dark"] .tagCloud a:visited,
+html[data-theme="dark"] .tagsinput a,
+html[data-theme="dark"] .tagsinput a:visited {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] span.tag .badge,
+html[data-theme="dark"] .tagCloud .badge {
+    background: #ffffff;
+    color: #2b6cb0;
+}
+
+/* логотип цветной, на тёмной шапке виден как есть — фильтр не нужен */
+
+/* ---------- заголовки тем и вкладки ---------- */
+
+html[data-theme="dark"] .topicrow h3 a,
+html[data-theme="dark"] .topicrow h3 a:visited,
+html[data-theme="dark"] .topicrow h3 a:hover,
+html[data-theme="dark"] .topicrow h3 a:focus {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .topicrow h3 a:hover,
+html[data-theme="dark"] .topicrow h3 a:focus {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .latesttopics .mainheading h2,
+html[data-theme="dark"] .mainheading h2,
+html[data-theme="dark"] .mainheading h3 {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .nav-tabs {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .nav-tabs > li > a,
+html[data-theme="dark"] .nav-tabs > li > a:visited {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .nav-tabs > li.active > a,
+html[data-theme="dark"] .nav-tabs > li.active > a:hover,
+html[data-theme="dark"] .nav-tabs > li.active > a:focus {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    border-bottom-color: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .topicrow .stats,
+html[data-theme="dark"] .topicrow .stats a {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .topicrow .rowcreater img {
+    filter: none;
+}
+/* активная вкладка подменю («Свежее», «Лидеры»...) */
+html[data-theme="dark"] section.content-strip ul li a.active,
+html[data-theme="dark"] section.content-strip ul li a:hover,
+html[data-theme="dark"] section.content-strip ul li a:focus,
+html[data-theme="dark"] section.content-strip ul li a:visited.active {
+    background-color: var(--dark-surface-2);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+/* подвал */
+html[data-theme="dark"] footer {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-top: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] footer .licenceblock {
+    border-top-color: var(--dark-border);
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] footer .licenceblock a {
+    color: var(--dark-link);
+}
+
+html[data-theme="dark"] footer h6,
+html[data-theme="dark"] footer .latest-members,
+html[data-theme="dark"] footer .active-members {
+    color: var(--dark-text);
+}

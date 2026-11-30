@@ -27,7 +27,21 @@
     <meta property="og:type" content="website" />
     @RenderSection("SocialMeta", false)
     @ViewBag.Canonical
-    @Html.Partial("_StyleSheets", theme)
+    <script>
+        (function () {
+            try {
+                var forced = new URLSearchParams(window.location.search).get('theme');
+                if (forced === 'dark' || forced === 'light') {
+                    document.documentElement.setAttribute('data-theme', forced);
+                    return;
+                }
+                var stored = window.localStorage.getItem('forum.theme');
+                var theme = (stored === 'light' || stored === 'dark') ? stored
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) { }
+        })();
+    </script>    @Html.Partial("_StyleSheets", theme)
     <link rel="shortcut icon" href="@Url.Content($"{theme.ThemePath}/Content/Images/favicon.ico")">
     <link rel="apple-touch-icon-precomposed" href="@Url.Content($"{theme.ThemePath}/Content/Images/apple-touch-icon-57-precomposed.png")">
     @Html.Partial("_JavaScript", theme)
@@ -79,6 +93,12 @@
                 <div class="collapse navbar-collapse" id="mvcforum-nav">
     
                     <ul class="nav navbar-nav navbar-right">
+                        <li class="theme-switch">
+                            <a href="#" class="theme-toggle" role="button" title="Переключить тему оформления">
+                                <span class="glyphicon glyphicon-adjust" aria-hidden="true"></span>
+                                <span class="theme-toggle-label">Тема: как в системе</span>
+                            </a>
+                        </li>
                         @if (!User.Identity.IsAuthenticated)
                         {
                             if (Html.Settings().SuspendRegistration != true)
