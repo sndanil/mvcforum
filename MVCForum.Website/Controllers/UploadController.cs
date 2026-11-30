@@ -112,14 +112,14 @@ namespace MvcForum.Web.Controllers
                         //Commit
                         Context.SaveChanges();
 
-                        // Redirect to the topic with a success message
+                        // Redirect to the topic with a success message, сразу к списку вложений
                         TempData[Constants.MessageViewBagName] = new GenericMessageViewModel
                         {
                             Message = LocalizationService.GetResourceString("Post.FilesUploaded"),
                             MessageType = GenericMessages.success
                         };
 
-                        return Redirect(topic.NiceUrl);
+                        return Redirect(topic.NiceUrl + "#postfiles-" + post.Id);
                     }
                     // Else return with error to home page
                     return topic != null

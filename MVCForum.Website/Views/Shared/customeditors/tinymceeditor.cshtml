@@ -56,14 +56,14 @@
         });
 
         // Language strings
-        var buttonTitle = '@(Html.Lang("TinyMCE.InsertImage.ButtonTitle"))';
-        var buttonOk = '@(Html.Lang("TinyMCE.InsertImage.ButtonOk"))';
-        var buttonClose = '@(Html.Lang("TinyMCE.InsertImage.ButtonClose"))';
-        var enterValidUrl = '@(Html.Lang("TinyMCE.InsertImage.EnterValidUrl"))';
-        var selectFile = '@(Html.Lang("TinyMCE.InsertImage.SelectFile"))';
-        var maxImageFileSize = '@(Html.Lang("TinyMCE.InsertImage.MaxFileSize"))';
-        var onlyImages = '@(Html.Lang("TinyMCE.InsertImage.OnlyImages"))';
-        var generalError = '@(Html.Lang("Errors.GenericMessage"))';
+        var buttonTitle = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.ButtonTitle"));
+        var buttonOk = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.ButtonOk"));
+        var buttonClose = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.ButtonClose"));
+        var enterValidUrl = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.EnterValidUrl"));
+        var selectFile = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.SelectFile"));
+        var maxImageFileSize = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.MaxFileSize"));
+        var onlyImages = @Json.Serialize(Html.Lang("TinyMCE.InsertImage.OnlyImages"));
+        var generalError = @Json.Serialize(Html.Lang("Errors.GenericMessage"));
     </script>
 }
 <div class="tinymceholder">    

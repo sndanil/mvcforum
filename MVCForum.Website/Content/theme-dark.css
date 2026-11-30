@@ -563,3 +563,71 @@ html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox .mce-tx
 html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox .mce-caret {
     border-top-color: #d7dde5;
 }
+/* детали окна диалога: заголовок, кнопки, вложенный iframe */
+html[data-theme="dark"] .mce-window-head .mce-title {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-window-head .mce-close {
+    color: #8b97a5;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn {
+    background: #2b3542;
+    border-color: #39434f;
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn button {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn:hover,
+html[data-theme="dark"] .mce-window .mce-btn:focus {
+    background: #35414f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .mce-window iframe {
+    background: #232b34;
+}
+
+html[data-theme="dark"] .mce-reset {
+    color: #d7dde5;
+}
+/* ---------- ссылки при наведении: в теме они темнеют (#1d5c99, #373737, #000) ---------- */
+
+/* обычные ссылки; кнопки (.btn-mvc*) не трогаем — у них свои цвета */
+html[data-theme="dark"] a:not([class*="btn-mvc"]):not(.btn):hover,
+html[data-theme="dark"] a:not([class*="btn-mvc"]):not(.btn):focus,
+html[data-theme="dark"] a:not([class*="btn-mvc"]):not(.btn):visited:hover,
+html[data-theme="dark"] a:not([class*="btn-mvc"]):not(.btn):visited:focus {
+    color: #cfe0ff;
+}
+
+html[data-theme="dark"] .topicrow p.category a:hover,
+html[data-theme="dark"] .topicrow p.category a:focus,
+html[data-theme="dark"] .topicrow p.category a:visited:hover,
+html[data-theme="dark"] .topicrow p.category a:visited:focus {
+    color: #b7c7dc;
+}
+
+html[data-theme="dark"] .topicrow .rowdetails h3 a:hover,
+html[data-theme="dark"] .topicrow .rowdetails h3 a:focus,
+html[data-theme="dark"] .topicrow .rowdetails h3 a:visited:hover,
+html[data-theme="dark"] .topicrow .rowdetails h3 a:visited:focus {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .topicrowfooterinfo a:hover,
+html[data-theme="dark"] .topicrowfooterinfo a:focus,
+html[data-theme="dark"] .topicrowfooterinfo a:visited:hover,
+html[data-theme="dark"] .topicrowfooterinfo a:visited:focus {
+    color: #cfe0ff;
+}
+
+html[data-theme="dark"] .pagination > li > a:hover,
+html[data-theme="dark"] .pagination > li > a:focus,
+html[data-theme="dark"] .pagination > li > span:hover {
+    color: #ffffff;
+}

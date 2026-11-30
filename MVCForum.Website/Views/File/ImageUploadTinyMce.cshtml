@@ -1,4 +1,4 @@
-﻿@using MvcForum.Core.Models.General
+@using MvcForum.Core.Models.General
 @{
     var themeName = Html.Settings().Theme;
     var theme = new Theme
@@ -7,7 +7,21 @@
         ThemePath = string.Concat(ForumConfiguration.Instance.ThemeRootFolder, themeName)
     };
 }
-@Html.Partial("_StyleSheets", theme)
+@{
+    var requestedTheme = Context.Request.Query["theme"].ToString();
+}
+<script>
+    (function () {
+        try {
+            var forced = '@requestedTheme';
+            var stored = window.localStorage.getItem('forum.theme');
+            var theme = (forced === 'dark' || forced === 'light') ? forced
+                : ((stored === 'light' || stored === 'dark') ? stored
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+            document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) { }
+    })();
+</script>@Html.Partial("_StyleSheets", theme)
 @Html.Partial("_JavaScript", theme)
 
 <div class="tinymceinsertimageplugin">

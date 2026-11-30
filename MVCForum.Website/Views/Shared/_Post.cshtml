@@ -105,7 +105,7 @@
                         </li>
                     }
                     @if ((Model.Post.User.Id == loggedOnUserId && Model.Post.User.DisableFileUploads != true || User.IsInRole(Constants.AdminRoleName)) && Model.Permissions[ForumConfiguration.Instance.PermissionAttachFiles].IsTicked)
-                    {
+            {
                         <li>
                             <a class="btn-mvc btn-mvc-small btn-mvc-fullwidth postshowattach" href="#">
                                 @Html.LanguageString("Post.Attach")
@@ -250,7 +250,7 @@
             @if (Model.Post.Files != null && Model.Post.Files.Any())
             {
 
-                <div class="postuploadedfilesholder clearfix">
+                <div class="postuploadedfilesholder clearfix" id="postfiles-@postId">
                     <p>@Html.Lang("Post.AttachedFiles")</p>
                     <ul>
                         @foreach (var file in Model.Post.Files.OrderByDescending(o => o.DateCreated))
@@ -265,6 +265,7 @@
                                     {
                                         <span class="glyphicon glyphicon-file" aria-hidden="true"></span>
                                     }
+                                    <span class="fileupload-name">@file.Filename</span>
                                 </a>
                                 @if (Model.Post.User.Id == loggedOnUserId || User.IsInRole(Constants.AdminRoleName))
                                 {
@@ -280,6 +281,9 @@
 
             @if (Model.Permissions[ForumConfiguration.Instance.PermissionAttachFiles].IsTicked && Model.Post.User.DisableFileUploads != true)
             {
+                var uploadMaxBytes = 0;
+                int.TryParse(ForumConfiguration.Instance.FileUploadMaximumFileSizeInBytes, out uploadMaxBytes);
+                var uploadMaxMb = uploadMaxBytes > 0 ? uploadMaxBytes / 1048576 : 5;
                 <div class="postuploadholder">
                     @using (Html.BeginForm("UploadPostFiles", "Upload", FormMethod.Post, new { enctype = "multipart/form-data" }))
                     {
@@ -296,6 +300,9 @@
                             <input type="submit" value="@Html.LanguageString("Post.Upload")" class="btn-mvc btn-mvc-small postuploadbutton" />
                             <span style="display: none;" class="ajaxspinner" title="@Html.LanguageString("Post.PleaseWait")">@Html.LanguageString("Post.PleaseWait")</span>
                             <input type="hidden" name="uploadPostId" id="uploadPostId" value="@Model.Post.Id" />
+                        </p>
+                        <p class="uploadhint">
+                            Разрешены: @ForumConfiguration.Instance.FileUploadAllowedExtensions. Максимальный размер: @uploadMaxMb МБ.
                         </p>
                     }
                 </div>

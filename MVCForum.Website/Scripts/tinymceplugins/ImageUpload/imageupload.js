@@ -1,13 +1,13 @@
-﻿tinymce.PluginManager.add("forumimageinsert", function (editor, url) {
+tinymce.PluginManager.add("forumimageinsert", function (editor, url) {
     editor.addButton("forumimageinsert", {
         icon: "image",
         tooltip: buttonTitle,
         onclick: function () {
             editor.windowManager.open({
                 title: buttonTitle,
-                url: app_base + "file/imageuploadtinymce/",
-                width: 500,
-                height: 170,
+                url: app_base + "file/imageuploadtinymce/?theme=" + encodeURIComponent(document.documentElement.getAttribute("data-theme") || "light"),
+                width: 520,
+                height: 240,
                 buttons: [
                     {
                         text: buttonOk,
