@@ -1,0 +1,48 @@
+/* Тёмное оформление содержимого редактора TinyMCE (внутри iframe).
+   Подключается скриптом, когда включена тёмная тема. */
+
+html,
+body,
+body.mce-content-body {
+    background: #1b2128 !important;
+    color: #d7dde5 !important;
+}
+
+body.mce-content-body p,
+body.mce-content-body div,
+body.mce-content-body span,
+body.mce-content-body li {
+    color: #d7dde5 !important;
+}
+
+body.mce-content-body a,
+body.mce-content-body a:visited {
+    color: #7fb3ff;
+}
+
+body.mce-content-body blockquote {
+    border-left: 3px solid #2c3540;
+    color: #a7b3c2;
+}
+
+body.mce-content-body code,
+body.mce-content-body pre {
+    background: #10151a;
+    border: 1px solid #2c3540;
+    color: #c9d4e0;
+}
+
+body.mce-content-body hr {
+    border-color: #2c3540;
+}
+
+body.mce-content-body table,
+body.mce-content-body td,
+body.mce-content-body th {
+    border-color: #2c3540;
+    color: #d7dde5 !important;
+}
+
+body.mce-content-body img {
+    background: transparent;
+}

@@ -431,3 +431,135 @@ html[data-theme="dark"] .postadminlist .postcollapse-admin,
     font-size: 12px;
     padding: 4px 8px;
 }
+/* ---------- редактор TinyMCE (панель в DOM страницы) ---------- */
+
+html[data-theme="dark"] .mce-tinymce,
+html[data-theme="dark"] .mce-panel {
+    background: #1b2128;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-toolbar-grp,
+html[data-theme="dark"] .mce-statusbar {
+    background: #232b34;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-btn {
+    background: #2b3542;
+    border-color: #39434f;
+}
+
+html[data-theme="dark"] .mce-btn button {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-btn:hover,
+html[data-theme="dark"] .mce-btn:focus {
+    background: #35414f;
+    border-color: #455264;
+}
+
+html[data-theme="dark"] .mce-btn.mce-active,
+html[data-theme="dark"] .mce-btn.mce-active:hover {
+    background: #3d6fa8;
+    border-color: #3d6fa8;
+}
+
+html[data-theme="dark"] .mce-edit-area {
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-path-item,
+html[data-theme="dark"] .mce-statusbar .mce-path .mce-path-item {
+    color: #8b97a5;
+}
+
+html[data-theme="dark"] .mce-menu {
+    background: #232b34;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-menu-item,
+html[data-theme="dark"] .mce-menu-item .mce-text {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-menu-item:hover,
+html[data-theme="dark"] .mce-menu-item.mce-selected,
+html[data-theme="dark"] .mce-menu-item:focus {
+    background: #2b3542;
+}
+
+html[data-theme="dark"] .mce-textbox,
+html[data-theme="dark"] .mce-combobox input {
+    background: #1b2128;
+    border-color: #2c3540;
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-combobox button {
+    background: #2b3542;
+    border-color: #39434f;
+}
+
+html[data-theme="dark"] .mce-floatpanel,
+html[data-theme="dark"] .mce-window {
+    background: #232b34;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-window-head,
+html[data-theme="dark"] .mce-window-body {
+    background: #232b34;
+    color: #d7dde5;
+}
+/* выпадающий список формата («Paragraph») внутри тулбара */
+html[data-theme="dark"] .mce-btn.mce-listbox {
+    background: #2b3542;
+    border-color: #39434f;
+}
+
+html[data-theme="dark"] .mce-btn.mce-listbox .mce-txt,
+html[data-theme="dark"] .mce-btn.mce-listbox .mce-caret {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-btn.mce-listbox .mce-caret {
+    border-top-color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-btn.mce-listbox:hover,
+html[data-theme="dark"] .mce-btn.mce-listbox:focus,
+html[data-theme="dark"] .mce-btn.mce-listbox.mce-active {
+    background: #35414f;
+    border-color: #455264;
+}
+
+html[data-theme="dark"] .mce-listbox button {
+    background: transparent;
+}
+
+html[data-theme="dark"] .mce-toolbar-grp .mce-btn-group .mce-btn {
+    box-shadow: none;
+}
+/* у скина TinyMCE правило для listbox специфичнее — перебиваем точной копией селектора */
+html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox {
+    background: #2b3542;
+    border-color: #39434f;
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox:hover,
+html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox:focus {
+    background: #35414f;
+    border-color: #455264;
+}
+
+html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox .mce-txt {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-toolbar .mce-btn-group .mce-btn.mce-listbox .mce-caret {
+    border-top-color: #d7dde5;
+}

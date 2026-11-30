@@ -39,6 +39,13 @@
         if (button) {
             button.setAttribute('data-mode', mode);
         }
+
+        // сообщаем остальным скриптам (редактор и т.п.), что тема сменилась
+        try {
+            document.dispatchEvent(new CustomEvent('forum:themechange', { detail: { theme: theme, mode: mode } }));
+        } catch (e) {
+            // старые браузеры — просто пропускаем
+        }
     }
 
     function setMode(mode) {
