@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Models.Entities
+namespace MvcForum.Core.Models.Entities
 {
     using System;
     using System.Collections.Generic;
@@ -20,6 +20,11 @@
         public DateTime DateEdited { get; set; }
         public bool IsSolution { get; set; }
         public bool IsTopicStarter { get; set; }
+
+        /// <summary>
+        /// Сообщение всегда показывается развёрнутым (флаг ставит администратор).
+        /// </summary>
+        public bool AlwaysExpanded { get; set; }
         public bool? FlaggedAsSpam { get; set; }
         public string IpAddress { get; set; }
         public bool? Pending { get; set; }

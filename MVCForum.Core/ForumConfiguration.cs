@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core
+namespace MvcForum.Core
 {
     using System;
     using System.Collections.Generic;
@@ -567,6 +567,30 @@
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
+        /// <summary>
+        /// Высота (px), после которой сообщение сворачивается. По умолчанию 300.
+        /// </summary>
+        public int PostCollapseHeight
+        {
+            get
+            {
+                var value = GetConfig("PostCollapseHeight");
+                return int.TryParse(value, out var height) && height > 0 ? height : 300;
+            }
+        }
+
+        /// <summary>
+        /// Глобальный выключатель сворачивания длинных сообщений. По умолчанию включено.
+        /// </summary>
+        public bool CollapseLongPosts
+        {
+            get
+            {
+                var value = GetConfig("CollapseLongPosts");
+                return string.IsNullOrWhiteSpace(value) || !bool.TryParse(value, out var enabled) || enabled;
+            }
+        }
+
         public string GetConfig(string key)
         {
             var dict = _configService.GetForumConfig();

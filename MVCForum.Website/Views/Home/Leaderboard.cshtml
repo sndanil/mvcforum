@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = "~/Views/Shared/_LayoutRightSideBar.cshtml";
     ViewBag.Title = Html.LanguageString("Leaderboard.LeaderboardTitle");
 }
@@ -9,7 +9,7 @@
 }
 
 @section Header {
-    <script src="/Scripts/leaderboard.js"></script>
+    <script src="@Html.StaticFile("~/Scripts/leaderboard.js")"></script>
 }
 
 <div class="leaderboard">

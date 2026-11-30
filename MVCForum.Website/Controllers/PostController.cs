@@ -186,6 +186,24 @@ namespace MvcForum.Web.Controllers
             return Redirect(topic.NiceUrl);
         }
 
+        /// <summary>
+        /// Переключает признак «показывать сообщение развёрнутым». Доступно только администратору.
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = Constants.AdminRoleName)]
+        public virtual ActionResult ToggleAlwaysExpanded(Guid id)
+        {
+            var post = _postService.Get(id);
+            if (post == null)
+            {
+                return NotFound();
+            }
+
+            post.AlwaysExpanded = !post.AlwaysExpanded;
+            Context.SaveChanges();
+
+            return Redirect(post.Topic.NiceUrl + "#postcontent-" + post.Id);
+        }
         public virtual ActionResult Report(Guid id)
         {
             if (SettingsService.GetSettings().EnableSpamReporting)

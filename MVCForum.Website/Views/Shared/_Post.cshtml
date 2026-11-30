@@ -1,4 +1,4 @@
-﻿@using MvcForum.Core.ExtensionMethods
+@using MvcForum.Core.ExtensionMethods
 @using MvcForum.Web.Application.ExtensionMethods
 @using MvcForum.Web.ViewModels.Post
 @model PostViewModel
@@ -91,6 +91,18 @@
                         </li>
                     }
 
+                    @if (User.IsInRole(Constants.AdminRoleName))
+                    {
+                        <li>
+                            @using (Html.BeginForm("ToggleAlwaysExpanded", "Post", FormMethod.Post, new { @class = "form-login" }))
+                            {
+                                <button class="btn-mvc btn-mvc-small btn-mvc-fullwidth postcollapse-admin" type="submit">
+                                    @(Model.Post.AlwaysExpanded ? "Показывать свёрнутым" : "Показывать полностью")
+                                </button>
+                                @Html.Hidden("id", Model.Post.Id)
+                            }
+                        </li>
+                    }
                     @if ((Model.Post.User.Id == loggedOnUserId && Model.Post.User.DisableFileUploads != true || User.IsInRole(Constants.AdminRoleName)) && Model.Permissions[ForumConfiguration.Instance.PermissionAttachFiles].IsTicked)
                     {
                         <li>
@@ -132,7 +144,7 @@
                 </span>
             </div>
 
-            <div id="postcontent-@postId" class="postcontent">
+            <div id="postcontent-@postId" class="postcontent" data-post-id="@postId" data-expanded="@Model.Post.AlwaysExpanded.ToString().ToLower()">
                 <p>@Html.Raw(Model.Post.PostContent.ConvertPostContent())</p>
 
                 @if (Html.Settings().EnableSignatures && !string.IsNullOrEmpty(Model.Post.User.Signature))

@@ -1,6 +1,7 @@
-﻿@model MvcForum.Core.Models.General.Theme
-<link rel="stylesheet" href="@Url.Content($"{Model.ThemePath}/Content/Styles/imports.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Content/slideoutpanel.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Scripts/fancybox/jquery.fancybox.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Content/bootstrap/css/bootstrap.css")" />
-<link rel="stylesheet" href="@Url.Content($"{Model.ThemePath}/Content/Styles/Theme.min.css")" />
+@model MvcForum.Core.Models.General.Theme
+<link rel="stylesheet" href="@Html.StaticFile($"{Model.ThemePath}/Content/Styles/imports.css")" />
+<link rel="stylesheet" href="@Html.StaticFile("~/Content/slideoutpanel.css")" />
+<link rel="stylesheet" href="@Html.StaticFile("~/Scripts/fancybox/jquery.fancybox.css")" />
+<link rel="stylesheet" href="@Html.StaticFile("~/Content/bootstrap/css/bootstrap.css")" />
+<link rel="stylesheet" href="@Html.StaticFile($"{Model.ThemePath}/Content/Styles/Theme.min.css")" />
+<link rel="stylesheet" href="@Html.StaticFile("~/Content/post-collapse.css")" />

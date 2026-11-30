@@ -730,6 +730,9 @@ namespace MvcForum.Core.Data.EfMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("AlwaysExpanded")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("timestamp without time zone");
 
