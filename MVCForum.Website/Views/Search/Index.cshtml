@@ -1,4 +1,4 @@
-﻿@using MvcForum.Web.Application.ExtensionMethods
+@using MvcForum.Web.Application.ExtensionMethods
 @model MvcForum.Web.ViewModels.Search.SearchViewModel
 
 @{
@@ -7,6 +7,9 @@
     var totalCount = Convert.ToInt32(Model.TotalCount);
 }
 
+<style>
+    mark { background: #fff3a3; padding: 0 2px; color: inherit; }
+</style>
 @section side
 {
     @Html.Partial("_CommonSideNav")
@@ -28,6 +31,17 @@
 }
 else
 {
-    @Html.LanguageString("Search.NoResults")
+    <p>@Html.LanguageString("Search.NoResults")</p>
+
+    if (Model.Suggestions != null && Model.Suggestions.Any())
+    {
+        <p class="search-suggestions">
+            Возможно, вы имели в виду:
+            @foreach (var suggestion in Model.Suggestions)
+            {
+                <a href="@Url.Action("Index", "Search", new { term = suggestion })">@suggestion</a>
+            }
+        </p>
+    }
 }
 

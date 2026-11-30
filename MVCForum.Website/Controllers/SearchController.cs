@@ -1,8 +1,10 @@
 namespace MvcForum.Web.Controllers
 {
+    using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Microsoft.AspNetCore.Mvc.Filters;
     using Core;
@@ -80,6 +82,9 @@ namespace MvcForum.Web.Controllers
                 var viewModels = ViewModelMapping.CreatePostViewModels(posts.ToList(), votes, topicPermissions,
                     loggedOnReadOnlyUser, settings, favs);
 
+                // слова запроса — для подсветки в результатах
+                ViewBag.SearchTerms = term.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+
                 // create the view model
                 var viewModel = new SearchViewModel
                 {
@@ -90,12 +95,40 @@ namespace MvcForum.Web.Controllers
                     Term = term
                 };
 
+                // если ничего не нашлось — подсказываем похожие темы и теги (pg_trgm)
+                if (posts.TotalCount == 0 && term.Length >= 3)
+                {
+                    viewModel.Suggestions = GetSearchSuggestions(term);
+                }
+
                 return View(viewModel);
             }
 
             return RedirectToAction("Index", "Home");
         }
 
+
+        private List<string> GetSearchSuggestions(string term)
+        {
+            // similarity() из pg_trgm: ловит опечатки и близкие написания
+            const string sql =
+                "select \"Value\" from (" +
+                "  select distinct \"Name\"::text as \"Value\", similarity(\"Name\"::text, {0}) as score from \"Topic\"" +
+                "  union all" +
+                "  select distinct \"Tag\"::text as \"Value\", similarity(\"Tag\"::text, {0}) as score from \"TopicTag\"" +
+                ") s where s.score > 0.25 order by s.score desc limit 5";
+
+            try
+            {
+                return ((MvcForum.Core.Data.Context.MvcForumContext)Context).Database
+                    .SqlQueryRaw<string>(sql, term)
+                    .ToList();
+            }
+            catch
+            {
+                return new List<string>();
+            }
+        }
 
         [ChildActionOnly]
         public virtual PartialViewResult SideSearch()

@@ -222,7 +222,7 @@ namespace MvcForum.Core.Services
             var search = StringUtils.ReturnSearchString(searchTerm);
 
             // Now split the words
-            var splitSearch = search.Trim().Split(' ').ToList();
+            var splitSearch = search.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
 
             // get the category ids
             var allowedCatIds = allowedCategories.Select(x => x.Id);
@@ -233,10 +233,9 @@ namespace MvcForum.Core.Services
                             .Where(x => x.Pending != true)
                             .Where(x => allowedCatIds.Contains(x.Topic.Category.Id));
 
-            // Start the predicate builder
-            var postFilter = PredicateBuilder.New<Post>(false);
-
-            // Loop through each word and see if it's in the post
+            // 1. Поиск по подстроке: каждое слово должно встретиться (AND).
+            //    Даёт полноту для коротких аббревиатур и обрывков слов.
+            var likeFilter = PredicateBuilder.New<Post>(true);
             foreach (var term in splitSearch)
             {
                 var sTerm = term.Trim();
@@ -245,14 +244,47 @@ namespace MvcForum.Core.Services
                     continue;
                 }
 
-                // LIKE по citext: сравнение регистронезависимое. Раньше здесь было
-                // ToUpper().Contains(term), а терм уже приведён к нижнему регистру в
-                // ReturnSearchString — в PostgreSQL это не находило ничего.
                 var pattern = $"%{sTerm}%";
-                // lower(...) LIKE: сравнение регистронезависимое и попадает в trigram-индекс
-                postFilter = postFilter.Or(x =>
+                likeFilter = likeFilter.And(x =>
                     EF.Functions.Like(x.PostContent.ToLower(), pattern) ||
                     (x.IsTopicStarter && EF.Functions.Like(x.Topic.Name.ToLower(), pattern)));
+            }
+
+            // 2. Полнотекстовый поиск с русской морфологией: находит словоформы,
+            //    которые не совпадают по подстроке ("тестирования" -> "тест").
+            var postFilter = likeFilter;
+            if (splitSearch.Count > 0)
+            {
+                // вызовы EF.Functions должны быть внутри выражения, иначе EF уходит в client evaluation
+                var phrase = string.Join(" ", splitSearch);
+                var ftsFilter = PredicateBuilder.New<Post>(false);
+                ftsFilter = ftsFilter.Or(x =>
+                    EF.Functions.ToTsVector("russian", x.PostContent)
+                        .Matches(EF.Functions.PlainToTsQuery("russian", phrase)) ||
+                    (x.IsTopicStarter && EF.Functions.ToTsVector("russian", x.Topic.Name)
+                        .Matches(EF.Functions.PlainToTsQuery("russian", phrase))));
+                postFilter = likeFilter.Or(ftsFilter);
+            }
+
+            // 3. Поиск по тегам и имени автора.
+            var metaFilter = PredicateBuilder.New<Post>(false);
+            foreach (var term in splitSearch)
+            {
+                var sTerm = term.Trim();
+                if (string.IsNullOrEmpty(sTerm))
+                {
+                    continue;
+                }
+
+                var pattern = $"%{sTerm}%";
+                metaFilter = metaFilter.Or(x =>
+                    EF.Functions.Like(x.User.UserName.ToLower(), pattern) ||
+                    (x.IsTopicStarter && x.Topic.Tags.Any(tag => EF.Functions.Like(tag.Tag.ToLower(), pattern))));
+            }
+
+            if (splitSearch.Count > 0)
+            {
+                postFilter = postFilter.Or(metaFilter);
             }
 
             // Add the predicate builder to the query

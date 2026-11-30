@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.ViewModels.Search
+namespace MvcForum.Web.ViewModels.Search
 {
     using System.Collections.Generic;
     using Post;
@@ -10,5 +10,8 @@
         public int? TotalCount { get; set; }
         public int? TotalPages { get; set; }
         public string Term { get; set; }
+
+        /// <summary>Похожие запросы, если по исходному ничего не нашлось (опечатки).</summary>
+        public List<string> Suggestions { get; set; } = new List<string>();
     }
 }
