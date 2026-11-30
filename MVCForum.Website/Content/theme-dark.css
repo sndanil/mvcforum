@@ -406,3 +406,28 @@ html[data-theme="dark"] footer .latest-members,
 html[data-theme="dark"] footer .active-members {
     color: var(--dark-text);
 }
+/* цветные кнопки сохраняют белый текст (общее правило выше делало его серым) */
+html[data-theme="dark"] .btn-mvc-green,
+html[data-theme="dark"] .btn-mvc-green:visited,
+html[data-theme="dark"] .btn-mvc-green:hover,
+html[data-theme="dark"] .btn-mvc-green:focus,
+html[data-theme="dark"] .btn-mvc-blue,
+html[data-theme="dark"] .btn-mvc-blue:visited,
+html[data-theme="dark"] .btn-mvc-blue:hover,
+html[data-theme="dark"] .btn-mvc-blue:focus,
+html[data-theme="dark"] .btn-mvc-red,
+html[data-theme="dark"] .btn-mvc-red:visited,
+html[data-theme="dark"] .btn-mvc-red:hover,
+html[data-theme="dark"] .btn-mvc-red:focus {
+    color: #ffffff;
+}
+
+/* подпись в меню «Опции» не должна переноситься по слогам */
+html[data-theme="dark"] .postadminlist .postcollapse-admin,
+.postadminlist .postcollapse-admin {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    font-size: 12px;
+    padding: 4px 8px;
+}

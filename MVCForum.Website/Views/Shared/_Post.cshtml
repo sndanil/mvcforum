@@ -96,8 +96,9 @@
                         <li>
                             @using (Html.BeginForm("ToggleAlwaysExpanded", "Post", FormMethod.Post, new { @class = "form-login" }))
                             {
-                                <button class="btn-mvc btn-mvc-small btn-mvc-fullwidth postcollapse-admin" type="submit">
-                                    @(Model.Post.AlwaysExpanded ? "Показывать свёрнутым" : "Показывать полностью")
+                                <button class="btn-mvc btn-mvc-small btn-mvc-fullwidth postcollapse-admin" type="submit"
+                                        title="@(Model.Post.AlwaysExpanded ? "Сворачивать сообщение как остальные" : "Показывать это сообщение всегда развёрнутым")">
+                                    @(Model.Post.AlwaysExpanded ? "Обычно" : "Всегда")
                                 </button>
                                 @Html.Hidden("id", Model.Post.Id)
                             }
