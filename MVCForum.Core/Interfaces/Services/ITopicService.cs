@@ -52,6 +52,11 @@ namespace MvcForum.Core.Interfaces.Services
         IList<Topic> GetTopicsByCsv(int amountToTake, List<Guid> topicIds, List<Category> allowedCategories);
         IList<Topic> GetSolvedTopicsByMember(Guid memberId, List<Category> allowedCategories);
         Topic GetTopicBySlug(string slug);
+
+        /// <summary>
+        /// Возвращает тему по старому адресу (для 301-редиректа).
+        /// </summary>
+        Topic GetTopicBySlugAlias(string slug);
         Topic Get(Guid topicId);
         List<Topic> Get(List<Guid> topicIds, List<Category> allowedCategories);
         Task<IPipelineProcess<Topic>> Delete(Topic topic);

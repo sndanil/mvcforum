@@ -14,6 +14,7 @@
 
     <div class="rowcreater hidden-xs">
         <a id="comment-@postId"></a>
+        <a id="p@(Model.Post.Number)"></a>
         <a href="@Model.Post.User.NiceUrl">
             <img src="@Model.Post.User.MemberImage(ForumConfiguration.Instance.GravatarPostSize)" alt="@Model.Post.User.UserName">
         </a>

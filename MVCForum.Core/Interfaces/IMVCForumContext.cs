@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Interfaces
+namespace MvcForum.Core.Interfaces
 {
     using System;
     using Microsoft.EntityFrameworkCore;
@@ -41,6 +41,7 @@
         DbSet<Favourite> Favourite { get; set; }
         DbSet<GlobalPermissionForRole> GlobalPermissionForRole { get; set; }
         DbSet<PostEdit> PostEdit { get; set; }
+        DbSet<TopicSlugAlias> TopicSlugAlias { get; set; }
 
         int SaveChanges();
         Task<int> SaveChangesAsync();

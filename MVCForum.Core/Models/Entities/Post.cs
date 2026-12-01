@@ -30,6 +30,11 @@ namespace MvcForum.Core.Models.Entities
         /// Выделение сообщения администратором: 0 — обычное, 1 — обновление, 2 — важно.
         /// </summary>
         public int Highlight { get; set; }
+
+        /// <summary>
+        /// Порядковый номер сообщения (для коротких ссылок вида #p5123).
+        /// </summary>
+        public long Number { get; set; }
         public bool? FlaggedAsSpam { get; set; }
         public string IpAddress { get; set; }
         public bool? Pending { get; set; }

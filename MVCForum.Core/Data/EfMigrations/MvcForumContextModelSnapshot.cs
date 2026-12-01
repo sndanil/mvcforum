@@ -26,6 +26,8 @@ namespace MvcForum.Core.Data.EfMigrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.HasSequence("Post_Number_seq");
+
             modelBuilder.Entity("MembershipUser_Badge", b =>
                 {
                     b.Property<Guid>("Badge_Id")
@@ -763,6 +765,11 @@ namespace MvcForum.Core.Data.EfMigrations
                     b.Property<Guid?>("MembershipUser_Id")
                         .HasColumnType("uuid");
 
+                    b.Property<long>("Number")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValueSql("nextval('\"Post_Number_seq\"')");
+
                     b.Property<bool?>("Pending")
                         .HasColumnType("boolean");
 
@@ -778,6 +785,10 @@ namespace MvcForum.Core.Data.EfMigrations
                     b.HasKey("Id");
 
                     b.HasIndex("MembershipUser_Id");
+
+                    b.HasIndex("Number")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Post_Number");
 
                     b.HasIndex("Topic_Id");
 
@@ -1174,6 +1185,29 @@ namespace MvcForum.Core.Data.EfMigrations
                     b.HasIndex("Topic_Id");
 
                     b.ToTable("TopicNotification");
+                });
+
+            modelBuilder.Entity("MvcForum.Core.Models.Entities.TopicSlugAlias", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("citext");
+
+                    b.Property<Guid?>("Topic_Id")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique()
+                        .HasDatabaseName("IX_TopicSlugAlias_Slug");
+
+                    b.HasIndex("Topic_Id");
+
+                    b.ToTable("TopicSlugAlias");
                 });
 
             modelBuilder.Entity("MvcForum.Core.Models.Entities.TopicTag", b =>
@@ -1630,6 +1664,16 @@ namespace MvcForum.Core.Data.EfMigrations
                     b.Navigation("Topic");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("MvcForum.Core.Models.Entities.TopicSlugAlias", b =>
+                {
+                    b.HasOne("MvcForum.Core.Models.Entities.Topic", "Topic")
+                        .WithMany()
+                        .HasForeignKey("Topic_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Topic");
                 });
 
             modelBuilder.Entity("MvcForum.Core.Models.Entities.Vote", b =>

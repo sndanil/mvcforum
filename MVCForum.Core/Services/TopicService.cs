@@ -223,9 +223,18 @@ namespace MvcForum.Core.Services
             string postContent, string topicName, List<PollAnswer> pollAnswers, int closePollAfterDays)
         {
             // url slug generator
+            var previousSlug = topic.Slug;
             topic.Slug = ServiceHelpers.GenerateSlug(topic.Name,
                 GetTopicBySlugLike(ServiceHelpers.CreateUrl(topic.Name))
                     .Select(x => x.Slug).ToList(), null);
+
+            // Старый адрес сохраняем, чтобы ссылки продолжали работать
+            if (!string.IsNullOrWhiteSpace(previousSlug) &&
+                !string.Equals(previousSlug, topic.Slug, StringComparison.OrdinalIgnoreCase) &&
+                !_context.TopicSlugAlias.Any(x => x.Slug == previousSlug))
+            {
+                _context.TopicSlugAlias.Add(new TopicSlugAlias { Slug = previousSlug, Topic = topic });
+            }
 
             // Get the pipelines
             var topicPipes = ForumConfiguration.Instance.PipelinesTopicUpdate;
@@ -661,6 +670,17 @@ namespace MvcForum.Core.Services
                     .Include(x => x.Poll)
                     .Include(x => x.Tags)
                     .FirstOrDefault(x => x.Slug == slug);
+        }
+
+        /// <inheritdoc />
+        public Topic GetTopicBySlugAlias(string slug)
+        {
+            slug = StringUtils.GetSafeHtml(slug);
+            var alias = _context.TopicSlugAlias
+                .Include(x => x.Topic)
+                .FirstOrDefault(x => x.Slug == slug);
+
+            return alias?.Topic;
         }
 
         /// <summary>

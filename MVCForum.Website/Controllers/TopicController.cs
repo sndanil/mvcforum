@@ -606,6 +606,17 @@ namespace MvcForum.Web.Controllers
             // Get the topic
             var topic = _topicService.GetTopicBySlug(slug);
 
+            if (topic == null)
+            {
+                // Старый адрес темы (например, кириллический slug) — постоянный редирект на актуальный
+                var aliasedTopic = _topicService.GetTopicBySlugAlias(slug);
+                if (aliasedTopic != null)
+                {
+                    var queryString = HttpContext.Request.QueryString.Value ?? string.Empty;
+                    return RedirectPermanent(aliasedTopic.NiceUrl + queryString);
+                }
+            }
+
             if (topic != null)
             {
                 var settings = SettingsService.GetSettings();

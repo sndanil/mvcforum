@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Data.Context
+namespace MvcForum.Core.Data.Context
 {
     using System;
     using System.Linq;
@@ -50,6 +50,7 @@
         public virtual DbSet<Favourite> Favourite { get; set; }
         public virtual DbSet<GlobalPermissionForRole> GlobalPermissionForRole { get; set; }
         public virtual DbSet<PostEdit> PostEdit { get; set; }
+        public virtual DbSet<TopicSlugAlias> TopicSlugAlias { get; set; }
 
         public override int SaveChanges()
         {

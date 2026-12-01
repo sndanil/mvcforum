@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Web.ViewModels.Mapping
+namespace MvcForum.Web.ViewModels.Mapping
 {
     using System;
     using System.Collections.Generic;
@@ -379,7 +379,7 @@
 
             // Create the starter post viewmodel
             viewModel.StarterPost = CreatePostViewModel(starterPost, startPostVotes, permission, topic, loggedOnUser,
-                settings, startPostFavs);
+                settings, startPostFavs, pageIndex);
 
             // Map data from the starter post viewmodel
             viewModel.VotesUp = startPostVotes.Count(x => x.Amount > 0);
@@ -388,7 +388,7 @@
 
             // Create the ALL POSTS view models
             viewModel.Posts =
-                CreatePostViewModels(posts, votes, permission, topic, loggedOnUser, settings, favourites);
+                CreatePostViewModels(posts, votes, permission, topic, loggedOnUser, settings, favourites, pageIndex);
 
             // ########### Full topic need everything   
 
@@ -431,8 +431,23 @@
 
         #region Post
 
+        /// <summary>
+        /// Постоянная ссылка на сообщение: короткий якорь #p{номер} и страница, если сообщение не на первой.
+        /// </summary>
+        private static string BuildPostPermaLink(Topic topic, Post post, int? pageIndex)
+        {
+            if (post.Number <= 0)
+            {
+                return string.Concat(topic.NiceUrl, "#comment-", post.Id);
+            }
+
+            var page = pageIndex.HasValue && pageIndex.Value > 1 ? "?p=" + pageIndex.Value : string.Empty;
+            return string.Concat(topic.NiceUrl, page, "#p", post.Number);
+        }
+
         public static PostViewModel CreatePostViewModel(Post post, List<Vote> votes, PermissionSet permission,
-            Topic topic, MembershipUser loggedOnUser, Settings settings, List<Favourite> favourites)
+            Topic topic, MembershipUser loggedOnUser, Settings settings, List<Favourite> favourites,
+            int? pageIndex = null)
         {
             var allowedToVote = loggedOnUser != null && loggedOnUser.Id != post.User.Id;
             if (allowedToVote && settings.EnablePoints)
@@ -466,8 +481,7 @@
                 AllowedToVote = allowedToVote,
                 MemberHasFavourited = hasFavourited,
                 Favourites = favourites,
-                PermaLink = string.Concat(topic.NiceUrl, "?", Constants.PostOrderBy, "=", Constants.AllPosts,
-                    "#comment-", post.Id),
+                PermaLink = BuildPostPermaLink(topic, post, pageIndex),
                 MemberIsOnline = post.User.LastActivityDate > date,
                 HasVotedDown = hasVotedDown,
                 HasVotedUp = hasVotedUp,
@@ -488,7 +502,7 @@
         /// <returns></returns>
         public static List<PostViewModel> CreatePostViewModels(IEnumerable<Post> posts, Dictionary<Guid, List<Vote>> votes,
             PermissionSet permission, Topic topic, MembershipUser loggedOnUser, Settings settings,
-            Dictionary<Guid, List<Favourite>> favourites)
+            Dictionary<Guid, List<Favourite>> favourites, int? pageIndex = null)
         {
             var viewModels = new List<PostViewModel>();
             foreach (var post in posts)
@@ -497,7 +511,7 @@
                 var postVotes = votes.ContainsKey(id) ? votes[id] : new List<Vote>();
                 var postFavs = favourites.ContainsKey(id) ? favourites[id] : new List<Favourite>();
                 viewModels.Add(
-                    CreatePostViewModel(post, postVotes, permission, topic, loggedOnUser, settings, postFavs));
+                    CreatePostViewModel(post, postVotes, permission, topic, loggedOnUser, settings, postFavs, pageIndex));
             }
             return viewModels;
         }
@@ -514,7 +528,7 @@
         /// <returns></returns>
         public static List<PostViewModel> CreatePostViewModels(IEnumerable<Post> posts, Dictionary<Guid, List<Vote>> votes,
             Dictionary<Category, PermissionSet> permissions, MembershipUser loggedOnUser, Settings settings,
-            Dictionary<Guid, List<Favourite>> favourites)
+            Dictionary<Guid, List<Favourite>> favourites, int? pageIndex = null)
         {
             var viewModels = new List<PostViewModel>();
             foreach (var post in posts)
@@ -525,7 +539,7 @@
                 var postVotes = votes.ContainsKey(id) ? votes[id] : new List<Vote>();
                 var postFavs = favourites.ContainsKey(id) ? favourites[id] : new List<Favourite>();
                 viewModels.Add(
-                    CreatePostViewModel(post, postVotes, permission, topic, loggedOnUser, settings, postFavs));
+                    CreatePostViewModel(post, postVotes, permission, topic, loggedOnUser, settings, postFavs, pageIndex));
             }
             return viewModels;
         }

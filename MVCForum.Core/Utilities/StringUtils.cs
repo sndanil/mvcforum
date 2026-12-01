@@ -972,6 +972,52 @@ namespace MvcForum.Core.Utilities
         /// <param name="strInput"></param>
         /// <param name="replaceWith"></param>
         /// <returns></returns>
+        private static readonly Dictionary<char, string> TransliterationMap = new Dictionary<char, string>
+        {
+            { 'а', "a" }, { 'б', "b" }, { 'в', "v" }, { 'г', "g" }, { 'д', "d" },
+            { 'е', "e" }, { 'ё', "e" }, { 'ж', "zh" }, { 'з', "z" }, { 'и', "i" },
+            { 'й', "y" }, { 'к', "k" }, { 'л', "l" }, { 'м', "m" }, { 'н', "n" },
+            { 'о', "o" }, { 'п', "p" }, { 'р', "r" }, { 'с', "s" }, { 'т', "t" },
+            { 'у', "u" }, { 'ф', "f" }, { 'х', "h" }, { 'ц', "ts" }, { 'ч', "ch" },
+            { 'ш', "sh" }, { 'щ', "sch" }, { 'ъ', "" }, { 'ы', "y" }, { 'ь', "" },
+            { 'э', "e" }, { 'ю', "yu" }, { 'я', "ya" },
+            { 'і', "i" }, { 'ї', "i" }, { 'є', "e" }, { 'ґ', "g" }
+        };
+
+        /// <summary>
+        /// Переводит кириллицу в латиницу (для коротких и читаемых URL).
+        /// </summary>
+        public static string Transliterate(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                return input;
+            }
+
+            var builder = new StringBuilder(input.Length);
+
+            foreach (var character in input)
+            {
+                var lower = char.ToLowerInvariant(character);
+
+                if (TransliterationMap.TryGetValue(lower, out var latin))
+                {
+                    // сохраняем регистр первой буквы слова
+                    if (char.IsUpper(character) && latin.Length > 0)
+                    {
+                        latin = char.ToUpperInvariant(latin[0]) + latin.Substring(1);
+                    }
+
+                    builder.Append(latin);
+                }
+                else
+                {
+                    builder.Append(character);
+                }
+            }
+
+            return builder.ToString();
+        }
         public static string CreateUrl(string strInput, string replaceWith)
         {
             // Doing this to stop the urls having amp from &amp;

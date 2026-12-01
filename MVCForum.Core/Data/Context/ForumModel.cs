@@ -15,6 +15,12 @@ namespace MvcForum.Core.Data.Context
             modelBuilder.Entity<MembershipUser>().HasIndex(x => x.UserName).IsUnique().HasDatabaseName("IX_MembershipUser_UserName");
             modelBuilder.Entity<MembershipUser>().HasIndex(x => x.Slug).IsUnique().HasDatabaseName("IX_MembershipUser_Slug");
             modelBuilder.Entity<Topic>().HasIndex(x => x.Slug).IsUnique().HasDatabaseName("IX_Topic_Slug");
+            modelBuilder.Entity<TopicSlugAlias>().HasIndex(x => x.Slug).IsUnique().HasDatabaseName("IX_TopicSlugAlias_Slug");
+
+            // Порядковый номер сообщения для коротких ссылок
+            modelBuilder.HasSequence<long>("Post_Number_seq").StartsAt(1);
+            modelBuilder.Entity<Post>().Property(x => x.Number).HasDefaultValueSql("nextval('\"Post_Number_seq\"')").ValueGeneratedOnAdd();
+            modelBuilder.Entity<Post>().HasIndex(x => x.Number).IsUnique().HasDatabaseName("IX_Post_Number");
             modelBuilder.Entity<Category>().HasIndex(x => x.Slug).IsUnique().HasDatabaseName("IX_Category_Slug");
             modelBuilder.Entity<TopicTag>().HasIndex(x => x.Slug).IsUnique().HasDatabaseName("IX_Tag_Slug");
 
@@ -24,6 +30,7 @@ namespace MvcForum.Core.Data.Context
             modelBuilder.Entity<Topic>().HasOne(t => t.Poll).WithOne().HasForeignKey<Topic>("Poll_Id").OnDelete(DeleteBehavior.Restrict).IsRequired(false);
             Restrict(modelBuilder.Entity<Topic>().HasMany(t => t.Posts).WithOne(p => p.Topic).HasForeignKey("Topic_Id"));
             Restrict(modelBuilder.Entity<Topic>().HasMany(t => t.TopicNotifications).WithOne(n => n.Topic).HasForeignKey("Topic_Id"));
+            Restrict(modelBuilder.Entity<TopicSlugAlias>().HasOne(x => x.Topic).WithMany().HasForeignKey("Topic_Id"));
 
             modelBuilder.Entity<Topic>()
                 .HasMany(t => t.Tags)
