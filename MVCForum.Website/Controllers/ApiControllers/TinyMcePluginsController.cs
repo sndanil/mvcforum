@@ -100,5 +100,76 @@ namespace MvcForum.Web.Controllers.ApiControllers
 
             return string.Empty;
         }
+        //POST api/TinyMce/UploadVideo — загрузка видео (только администратор)
+        [Route("UploadVideo")]
+        [HttpPost]
+        public virtual string UploadVideo()
+        {
+            try
+            {
+                var user = System.Web.HttpContext.Current?.User;
+                if (user == null || !user.Identity.IsAuthenticated || !user.IsInRole(Core.Constants.Constants.AdminRoleName))
+                {
+                    return string.Empty;
+                }
+
+                var httpContext = System.Web.HttpContext.Current;
+                if (!System.Web.HttpContext.Current.Request.Files.AllKeys.Any())
+                {
+                    return string.Empty;
+                }
+
+                var httpPostedFile = System.Web.HttpContext.Current.Request.Files["file"];
+                if (httpPostedFile == null || httpPostedFile.ContentLength <= 0)
+                {
+                    return string.Empty;
+                }
+
+                // Ограничения: тип и размер
+                var extension = Path.GetExtension(httpPostedFile.FileName)?.ToLowerInvariant();
+                var allowedExtensions = new[] { ".mp4", ".webm", ".ogg" };
+                if (string.IsNullOrWhiteSpace(extension) || !allowedExtensions.Contains(extension))
+                {
+                    return string.Empty;
+                }
+
+                const long maxSizeBytes = 100L * 1024 * 1024;
+                if (httpPostedFile.ContentLength > maxSizeBytes)
+                {
+                    return string.Empty;
+                }
+
+                var memberService = UnityHelper.Container.Resolve<IMembershipService>();
+                var context = UnityHelper.Container.Resolve<IMvcForumContext>();
+                memberService.RefreshContext(context);
+
+                var loggedOnReadOnlyUser = memberService.GetUser(httpContext.User.Identity.Name);
+                if (loggedOnReadOnlyUser == null)
+                {
+                    return string.Empty;
+                }
+
+                var uploadFolderPath = HostingEnvironment.MapPath(
+                    string.Concat(ForumConfiguration.Instance.UploadFolderPath, loggedOnReadOnlyUser.Id));
+                if (!Directory.Exists(uploadFolderPath))
+                {
+                    Directory.CreateDirectory(uploadFolderPath);
+                }
+
+                // Случайное имя, чтобы не пересекаться
+                var fileName = string.Concat(Guid.NewGuid().ToString("N").Substring(0, 8), "-", Path.GetFileName(httpPostedFile.FileName));
+                var fullPath = Path.Combine(uploadFolderPath, fileName);
+                httpPostedFile.SaveAs(fullPath);
+
+                return string.Concat("/content/uploads/", loggedOnReadOnlyUser.Id, "/", fileName);
+            }
+            catch (Exception ex)
+            {
+                var loggingService = UnityHelper.Container.Resolve<ILoggingService>();
+                loggingService.Error(ex);
+            }
+
+            return string.Empty;
+        }
     }
 }

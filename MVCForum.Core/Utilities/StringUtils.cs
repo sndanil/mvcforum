@@ -1102,6 +1102,29 @@ namespace MvcForum.Core.Utilities
                 var rgx = new Regex(pattern);
                 str = rgx.Replace(str, replacement);
             }
+              if (str.IndexOf("rutube.ru", StringComparison.CurrentCultureIgnoreCase) >= 0)
+              {
+                  var rutubeRegex = new Regex(@"(?:https?:\/\/)?(?:www\.)?rutube\.ru\/(?:video|shorts)\/([0-9a-f]{32})", RegexOptions.IgnoreCase);
+                  str = rutubeRegex.Replace(str, match =>
+                  {
+                      var id = match.Groups[1].Value;
+                      return "<div class=\"video-container\" itemscope itemtype=\"//schema.org/VideoObject\"><meta itemprop=\"embedURL\" content=\"//rutube.ru/play/embed/" + id + "\"><iframe src=\"//rutube.ru/play/embed/" + id + "\" width=\"500\" height=\"281\" frameborder=\"0\" allowfullscreen=\"1\"></iframe></div>";
+                  });
+              }
+
+              if (str.IndexOf("vk.com/video", StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                  str.IndexOf("vkvideo.ru", StringComparison.CurrentCultureIgnoreCase) >= 0)
+              {
+                  var vkRegex = new Regex(@"(?:https?:\/\/)?(?:www\.)?(?:vk\.com|vkvideo\.ru)\/video(-?\d+)_(\d+)(?:\?hash=([\w]+))?", RegexOptions.IgnoreCase);
+                  str = vkRegex.Replace(str, match =>
+                  {
+                      var ownerId = match.Groups[1].Value;
+                      var videoId = match.Groups[2].Value;
+                      var hash = match.Groups[3].Success ? "&hash=" + match.Groups[3].Value : string.Empty;
+                      var url = "//vk.com/video_ext.php?oid=" + ownerId + "&id=" + videoId + hash;
+                      return "<div class=\"video-container\" itemscope itemtype=\"//schema.org/VideoObject\"><meta itemprop=\"embedURL\" content=\"" + url + "\"><iframe src=\"" + url + "\" width=\"500\" height=\"281\" frameborder=\"0\" allowfullscreen=\"1\"></iframe></div>";
+                  });
+              }
 
             if (str.IndexOf("vimeo.com", StringComparison.CurrentCultureIgnoreCase) >= 0)
             {

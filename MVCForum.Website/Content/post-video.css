@@ -1,0 +1,15 @@
+/* Видео в сообщениях */
+
+.postcontent video.postvideo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    margin: 0 0 14px;
+    background: #000000;
+    border-radius: 4px;
+}
+
+html[data-theme="dark"] .postcontent video.postvideo {
+    box-shadow: 0 0 0 1px #2c3540;
+}
