@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
@@ -79,6 +79,7 @@
 
                             var email = new Email
                             {
+                                IsSubscription = true,
                                 Body = _emailService.EmailTemplate(user.UserName, sb.ToString(), settings),
                                 EmailTo = user.Email,
                                 NameTo = user.UserName,

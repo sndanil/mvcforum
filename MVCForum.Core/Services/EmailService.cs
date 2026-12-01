@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System;
     using System.Collections.Generic;
@@ -91,14 +91,25 @@
                     {
                         try
                         {
+                            var fromAddress = string.IsNullOrWhiteSpace(settings.ForumName)
+                                ? new MailAddress(fromEmail)
+                                : new MailAddress(fromEmail, settings.ForumName);
+
                             var msg = new MailMessage
                             {
                                 IsBodyHtml = true,
                                 Body = message.Body,
-                                From = new MailAddress(fromEmail),
+                                From = fromAddress,
                                 Subject = message.Subject
                             };
                             msg.To.Add(message.EmailTo);
+
+                            // Для писем по подписке добавляем заголовок отписки (RFC 2369)
+                            if (message.IsSubscription)
+                            {
+                                msg.Headers.Add("List-Unsubscribe", $"<mailto:{fromEmail}?subject=unsubscribe>");
+                            }
+
                             mySmtpClient.Send(msg);
                         }
                         catch (Exception ex)
@@ -137,7 +148,7 @@
                 sb = sb.Replace("#SITEURL#", settings.ForumUrl);
                 if (!string.IsNullOrWhiteSpace(to))
                 {
-                    to = $"<p>{to},</p>";
+                    to = $"{System.Net.WebUtility.HtmlEncode(to)},";
                     sb = sb.Replace("#TO#", to);
                 }
 

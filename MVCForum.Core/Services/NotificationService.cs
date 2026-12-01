@@ -252,6 +252,7 @@ namespace MvcForum.Core.Services
                             .Where(x => x.DisableEmailNotifications != true && !x.IsLockedOut && x.IsBanned != true).Select(
                                 user => new Email
                                 {
+                                    IsSubscription = true,
                                     Body = _emailService.EmailTemplate(user.UserName, sb.ToString()),
                                     EmailTo = user.Email,
                                     NameTo = user.UserName,
