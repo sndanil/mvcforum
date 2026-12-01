@@ -126,6 +126,12 @@ namespace MvcForum.Core.Services
         }
 
         /// <inheritdoc />
+        public int GetPostCount(Guid topicId)
+        {
+            return _context.Post.Count(x => x.Topic.Id == topicId);
+        }
+
+        /// <inheritdoc />
         public IList<Post> GetHighlightedPosts(Guid topicId)
         {
             return _context.Post

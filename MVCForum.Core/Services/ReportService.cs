@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Services
+namespace MvcForum.Core.Services
 {
     using System.Text;
     using System.Threading.Tasks;
@@ -12,12 +12,14 @@
         private readonly IEmailService _emailService;
         private readonly ISettingsService _settingsService;
         private readonly ILocalizationService _localizationService;
+        private readonly IPostService _postService;
 
-        public ReportService(IEmailService emailService, ISettingsService settingsService, ILocalizationService localizationService)
+        public ReportService(IEmailService emailService, ISettingsService settingsService, ILocalizationService localizationService, IPostService postService)
         {
             _emailService = emailService;
             _settingsService = settingsService;
             _localizationService = localizationService;
+            _postService = postService;
         }
 
         /// <inheritdoc />
@@ -77,7 +79,13 @@
                 report.Reporter.UserName,
                 _localizationService.GetResourceString("Report.Reporter"));
 
-            var urlOfPost =$"{_settingsService.GetSettings().ForumUrl.TrimEnd('/')}{report.ReportedPost.Topic.NiceUrl}?order=all#comment-{report.ReportedPost.Id}";
+            var settings = _settingsService.GetSettings();
+            var reportedPost = report.ReportedPost;
+            var pageSize = settings.PostsPerPage;
+            var page = pageSize > 0 ? _postService.GetPostPageNumber(reportedPost.Topic.Id, reportedPost.Id, pageSize) : 1;
+            var query = page > 1 ? "?p=" + page : string.Empty;
+            var anchor = reportedPost.Number > 0 ? "#p" + reportedPost.Number : string.Empty;
+            var urlOfPost = $"{settings.ForumUrl.TrimEnd('/')}{reportedPost.Topic.NiceUrl}{query}{anchor}";
             sb.AppendFormat("<p>{2}: <a href=\"{0}\">{1}</a></p>", urlOfPost, report.ReportedPost.Topic.Name, _localizationService.GetResourceString("Report.PostReported"));
 
             sb.Append($"<p>{_localizationService.GetResourceString("Report.Reason")}:</p>");

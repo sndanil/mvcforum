@@ -595,6 +595,33 @@ namespace MvcForum.Web.Controllers
             return View(editPostViewModel);
         }
 
+        /// <summary>
+        /// Переход к последнему сообщению темы: 301 на нужную страницу и короткий якорь #p{номер}.
+        /// </summary>
+        [HttpGet]
+        public virtual ActionResult LastPost(string slug)
+        {
+            var topic = _topicService.GetTopicBySlug(slug) ?? _topicService.GetTopicBySlugAlias(slug);
+            if (topic == null)
+            {
+                return NotFound();
+            }
+
+            var pageSize = SettingsService.GetSettings().PostsPerPage;
+            var postCount = _postService.GetPostCount(topic.Id);
+            var page = pageSize > 0 ? (postCount + pageSize - 1) / pageSize : 1;
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            var lastPost = topic.LastPost;
+            var anchor = lastPost != null && lastPost.Number > 0 ? "#p" + lastPost.Number : string.Empty;
+            var query = page > 1 ? "?p=" + page : string.Empty;
+
+            return RedirectPermanent(topic.NiceUrl + query + anchor);
+        }
+
         public virtual async Task<ActionResult> Show(string slug, int? p)
         {
             // Set the page index

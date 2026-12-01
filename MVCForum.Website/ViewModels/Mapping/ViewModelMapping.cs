@@ -350,8 +350,7 @@ namespace MvcForum.Web.ViewModels.Mapping
                 PageIndex = pageIndex,
                 TotalCount = totalCount,
                 TotalPages = totalPages,
-                LastPostPermaLink = string.Concat(topic.NiceUrl, "?", Constants.PostOrderBy, "=",
-                    Constants.AllPosts, "#comment-", topic.LastPost.Id),
+                LastPostPermaLink = string.Concat(topic.NiceUrl, "last"),
                 MemberIsOnline = topic.User.LastActivityDate > date
             };
 

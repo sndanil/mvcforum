@@ -18,6 +18,10 @@ namespace MvcForum.Web
                 config.CategoryUrlIdentifier + "/{slug?}",
                 new { controller = "Category", action = "Show" });
             endpoints.MapControllerRoute(
+                "topicLastPost",
+                config.TopicUrlIdentifier + "/{slug}/last",
+                new { controller = "Topic", action = "LastPost" });
+            endpoints.MapControllerRoute(
                 "topicUrls",
                 config.TopicUrlIdentifier + "/{slug?}",
                 new { controller = "Topic", action = "Show" });

@@ -28,6 +28,11 @@ namespace MvcForum.Core.Interfaces.Services
         /// Выделенные администратором сообщения темы.
         /// </summary>
         IList<Post> GetHighlightedPosts(Guid topicId);
+
+        /// <summary>
+        /// Количество сообщений в теме.
+        /// </summary>
+        int GetPostCount(Guid topicId);
         IEnumerable<Post> GetAll(List<Category> allowedCategories);
         IList<Post> GetLowestVotedPost(int amountToTake);
         IList<Post> GetHighestVotedPost(int amountToTake);
