@@ -617,7 +617,55 @@ namespace Microsoft.Security.Application
 
     public static class Sanitizer
     {
-        private static readonly Ganss.Xss.HtmlSanitizer Html = new Ganss.Xss.HtmlSanitizer();
+        private static readonly Ganss.Xss.HtmlSanitizer Html = CreateSanitizer();
+
+        /// <summary>
+        /// Классы, которые разрешено сохранять в сообщениях: подсветка кода (language-*),
+        /// спойлер, нумерация строк и авто-сворачивание кода.
+        /// </summary>
+        private static readonly string[] AllowedClassPrefixes = { "language-", "spoiler", "line-numbers", "code-fold" };
+
+        private static Ganss.Xss.HtmlSanitizer CreateSanitizer()
+        {
+            var sanitizer = new Ganss.Xss.HtmlSanitizer();
+
+            // Блоки кода, спойлеры и таблицы
+            foreach (var tag in new[] { "pre", "code", "kbd", "samp", "details", "summary", "table", "thead", "tbody", "tfoot", "tr", "th", "td" })
+            {
+                sanitizer.AllowedTags.Add(tag);
+            }
+
+            foreach (var attribute in new[] { "class", "open", "colspan", "rowspan" })
+            {
+                sanitizer.AllowedAttributes.Add(attribute);
+            }
+
+            // Оставляем только классы, которые использует форум
+            sanitizer.PostProcessNode += (sender, args) =>
+            {
+                if (args.Node is not AngleSharp.Dom.IElement element || !element.HasAttribute("class"))
+                {
+                    return;
+                }
+
+                var classes = element.GetAttribute("class")
+                    .Split(new[] { ' ', '\t', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Where(name => AllowedClassPrefixes.Any(prefix =>
+                        name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+                    .ToArray();
+
+                if (classes.Length == 0)
+                {
+                    element.RemoveAttribute("class");
+                }
+                else
+                {
+                    element.SetAttribute("class", string.Join(" ", classes));
+                }
+            };
+
+            return sanitizer;
+        }
 
         public static string GetSafeHtmlFragment(string input)
         {

@@ -1,5 +1,18 @@
-﻿body#tinymce {font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #3b3b3b;}
+body#tinymce {font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #3b3b3b;}
 blockquote { padding: 8px 0 8px 18px;margin: 0 0 0 18px;border-left: 5px #efefef solid;font-style: italic;}
 blockquote p { margin: 0 0 12px 0;padding: 0;}
 blockquote p:last-child { margin: 0;padding: 0;}
-pre { padding: 8px;background-color: #efefef;} 
+pre { padding: 8px 10px;background-color: #f4f6f9;border: 1px solid #e3e8ee;border-radius: 4px;font-size: 13px;white-space: pre-wrap;}
+code { padding: 1px 4px;background-color: #f4f6f9;border-radius: 3px;font-size: 13px;}
+details.spoiler { margin: 0 0 10px;border: 1px solid #e3e8ee;border-radius: 4px;padding: 6px 10px;background-color: #fafbfd;}
+details.spoiler > summary { cursor: pointer;font-weight: 600;color: #2c3e50;}
+details.spoiler[open] > summary { margin-bottom: 8px;}
+table { border-collapse: collapse; }
+table th, table td { padding: 5px 9px;border: 1px solid #e3e8ee; }
+/* prism.css плагина codesample ставит светлую тень — на тёмном фоне код «двоится» */
+pre,
+pre code,
+pre span,
+code {
+    text-shadow: none !important;
+}

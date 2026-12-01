@@ -1099,16 +1099,12 @@ define("tinymce/codesampleplugin/Dialog", [
 	var DOM = DOMUtils.DOM;
 
 	var languages = [
-		{text: 'HTML/XML', value: 'markup'},
-		{text: 'JavaScript', value: 'javascript'},
-		{text: 'CSS', value: 'css'},
-		{text: 'PHP', value: 'php'},
-		{text: 'Ruby', value: 'ruby'},
-		{text: 'Python', value: 'python'},
-		{text: 'Java', value: 'java'},
-		{text: 'C', value: 'c'},
+		{text: 'SQL', value: 'sql'},
+		{text: 'XML / HTML', value: 'markup'},
 		{text: 'C#', value: 'csharp'},
-		{text: 'C++', value: 'cpp'}
+		{text: 'JavaScript', value: 'javascript'},
+		{text: 'JSON', value: 'json'},
+		{text: 'Текст', value: 'none'}
 	];
 
 	function insertCodeSample(editor, language, code) {

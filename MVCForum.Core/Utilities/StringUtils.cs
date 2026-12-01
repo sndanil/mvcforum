@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Core.Utilities
+namespace MvcForum.Core.Utilities
 {
     using System;
     using System.Collections.Generic;
@@ -740,13 +740,7 @@
             var unwantedTagNames = new List<string>
             {
                 "div",
-                "font",
-                "table",
-                "tbody",
-                "tr",
-                "td",
-                "th",
-                "thead"
+                "font"
             };
 
             return RemoveUnwantedTags(html, unwantedTagNames);

@@ -46,3 +46,25 @@ body.mce-content-body th {
 body.mce-content-body img {
     background: transparent;
 }
+body.mce-content-body details,
+body.mce-content-body details.spoiler {
+    background: #1b2128 !important;
+    border: 1px solid #2c3540 !important;
+    color: #d7dde5 !important;
+}
+
+body.mce-content-body details > summary {
+    color: #d7dde5 !important;
+    font-weight: 600;
+}
+
+body.mce-content-body details p,
+body.mce-content-body details span {
+    color: #d7dde5 !important;
+}
+body.mce-content-body pre,
+body.mce-content-body pre code,
+body.mce-content-body pre span,
+body.mce-content-body code {
+    text-shadow: none !important;
+}

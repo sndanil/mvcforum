@@ -3,6 +3,7 @@
 {
 <script src="@Url.Content("~/scripts/tinymce/tinymce.min.js")" type="text/javascript"></script>
 <script src="@Url.Content("~/Scripts/tinymceplugins/ImageUpload/imageupload.js")" type="text/javascript"></script>
+<script src="@Html.StaticFile("~/Content/tinymceplugins/forumformat.js")" type="text/javascript"></script>
     <script type="text/javascript">
         // Тёмная тема: подключаем тёмный CSS внутрь iframe редактора.
         (function () {
@@ -33,14 +34,42 @@
             document.addEventListener('forum:themechange', window.forumEditorApplyTheme);
         })();
 
+        // Подсказки кнопок TinyMCE приходят непереведёнными — переводим после инициализации
+        function forumTranslateEditorUi(editor) {
+            var nodes = document.querySelectorAll('.mce-tinymce .mce-btn[aria-label], .mce-tinymce .mce-btn[title]');
+            Array.prototype.forEach.call(nodes, function (node) {
+                ['aria-label', 'title'].forEach(function (attribute) {
+                    var value = node.getAttribute(attribute);
+                    if (!value) {
+                        return;
+                    }
+                    var translated = editor.translate(value);
+                    if (translated && translated !== value && translated.indexOf('{#') !== 0) {
+                        node.setAttribute(attribute, translated);
+                    }
+                });
+            });
+        }
         tinymce.init({
             selector: "textarea.rte",
+            language: 'ru',
             browser_spellcheck: true,
             plugins: [
                 "autosave link image lists hr anchor forumimageinsert",
-                "wordcount visualblocks visualchars code fullscreen media nonbreaking"
+                "wordcount visualblocks visualchars code fullscreen media nonbreaking",
+                "codesample table forumformat"
             ],
-            toolbar1: "bold italic underline strikethrough bullist hr | link unlink @(ViewBag.ImageUploadType ?? "image") code blockquote | formatselect",
+            toolbar1: "bold italic underline strikethrough bullist hr | link unlink @(ViewBag.ImageUploadType ?? "image") code blockquote | codesample table | forumspoiler forumcode | formatselect",
+            extended_valid_elements: "details[class|open],summary[class],pre[class|id],code[class],table[class|style|border|cellpadding|cellspacing],thead[class],tbody[class],tr[class],th[class|colspan|rowspan|style],td[class|colspan|rowspan|style]",
+            codesample_languages: [
+                { text: "SQL", value: "sql" },
+                { text: "XML / HTML", value: "markup" },
+                { text: "C#", value: "csharp" },
+                { text: "JavaScript", value: "javascript" },
+                { text: "JSON", value: "json" },
+                { text: "Bash / PowerShell", value: "bash" },
+                { text: "Текст", value: "none" }
+            ],
             remove_linebreaks: false,
             relative_urls: false,
             menubar: false,
@@ -51,6 +80,7 @@
             setup: function (editor) {
                 editor.on('init', function () {
                     window.forumEditorApplyTheme();
+                    forumTranslateEditorUi(editor);
                 });
             }
         });

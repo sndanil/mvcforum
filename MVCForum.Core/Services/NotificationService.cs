@@ -58,6 +58,7 @@ namespace MvcForum.Core.Services
         public List<CategoryNotification> GetCategoryNotificationsByCategory(Category category)
         {
             return _context.CategoryNotification.AsNoTracking()
+                .Include(x => x.User)
                 .Where(x => x.Category.Id == category.Id)
                 .ToList();
         }
@@ -160,6 +161,7 @@ namespace MvcForum.Core.Services
         public IList<TopicNotification> GetTopicNotificationsByTopic(Topic topic)
         {
             return _context.TopicNotification
+                .Include(x => x.User)
                 .Where(x => x.Topic.Id == topic.Id)
                 .AsNoTracking()
                 .ToList();

@@ -1,9 +1,10 @@
-﻿namespace MvcForum.Core.ExtensionMethods
+namespace MvcForum.Core.ExtensionMethods
 {
     using System;
     using System.IO;
     using System.Net;
     using System.Text;
+    using System.Text.RegularExpressions;
     using SixLabors.ImageSharp;
     using Utilities;
 
@@ -98,8 +99,8 @@
                 // Allow video embeds
                 post = StringUtils.EmbedVideosInPosts(post);
 
-                // Add Google prettify code snippets
-                post = post.Replace("<pre>", "<pre class='prettyprint'>");
+                // Markup for syntax highlighting (Prism.js)
+                post = NormalizeCodeBlocks(post);
             }
 
             return post;
@@ -107,6 +108,43 @@
 
         #region Private Methods
 
+        private static readonly Regex PreStartTag = new Regex(@"<pre\b([^>]*)>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ClassAttribute = new Regex(@"class\s*=\s*(['""])(.*?)\1", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex BrushLanguage = new Regex(@"brush:\s*([a-zA-Z0-9+#-]+)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        /// <summary>
+        /// Приводит блоки кода к разметке Prism: pre с классом language-xxx.
+        /// Блоки без языка получают language-none.
+        /// </summary>
+        private static string NormalizeCodeBlocks(string html)
+        {
+            if (string.IsNullOrWhiteSpace(html) || html.IndexOf("<pre", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                return html;
+            }
+
+            return PreStartTag.Replace(html, match =>
+            {
+                var attributes = match.Groups[1].Value;
+                var classMatch = ClassAttribute.Match(attributes);
+                var classes = classMatch.Success ? classMatch.Groups[2].Value : string.Empty;
+
+                classes = BrushLanguage.Replace(classes, "language-$1");
+
+                if (classes.IndexOf("language-", StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    classes = string.IsNullOrWhiteSpace(classes) ? "language-none" : classes + " language-none";
+                }
+
+                if (classMatch.Success)
+                {
+                    attributes = attributes.Remove(classMatch.Index, classMatch.Length);
+                }
+
+                attributes = attributes.Trim();
+                return "<pre" + (attributes.Length > 0 ? " " + attributes : string.Empty) + " class=\"" + classes.Trim() + "\">";
+            });
+        }
         private static readonly char[] Base62Chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".ToCharArray();
         private static readonly Random Random = new Random();
 

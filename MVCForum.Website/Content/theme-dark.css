@@ -657,3 +657,77 @@ html[data-theme="dark"] .postversion {
 html[data-theme="dark"] .gotosolution {
     color: #7fe0a0;
 }
+/* поле добавления меток при создании темы */
+html[data-theme="dark"] .tagsinput,
+html[data-theme="dark"] .tagsinput-add,
+html[data-theme="dark"] .tagsinput input,
+html[data-theme="dark"] input.tagstextarea,
+html[data-theme="dark"] textarea.tagstextarea {
+    background: #232b34 !important;
+    border-color: #39434f !important;
+    color: #d7dde5 !important;
+}
+
+html[data-theme="dark"] .tagsinput .tag {
+    background: #2b3542 !important;
+    color: #d7dde5 !important;
+}
+
+html[data-theme="dark"] .tagsinput .tag a,
+html[data-theme="dark"] .tagsinput .tag .tag-remove {
+    color: #8b97a5 !important;
+}
+/* у скина TinyMCE светлая тень у счётчика слов — на тёмном фоне «двоится» */
+html[data-theme="dark"] .mce-statusbar,
+html[data-theme="dark"] .mce-statusbar *,
+html[data-theme="dark"] .mce-wordcount,
+html[data-theme="dark"] .mce-path-item {
+    text-shadow: none !important;
+}
+/* диалоги редактора: подписи, выпадающие списки, поля */
+html[data-theme="dark"] .mce-window *,
+html[data-theme="dark"] .mce-floatpanel * {
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] .mce-window .mce-label {
+    color: #a9b6c6;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn.mce-listbox {
+    background: #2b3542;
+    border-color: #39434f;
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn.mce-listbox .mce-txt {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-window .mce-btn.mce-listbox .mce-caret {
+    border-top-color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-menu {
+    background: #1b2128;
+    border-color: #2c3540;
+}
+
+html[data-theme="dark"] .mce-menu-item {
+    color: #d7dde5;
+}
+
+html[data-theme="dark"] .mce-menu-item:hover,
+html[data-theme="dark"] .mce-menu-item.mce-selected,
+html[data-theme="dark"] .mce-menu-item.mce-active,
+html[data-theme="dark"] .mce-menu-item:focus {
+    background: #2b3542;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .mce-window .mce-textbox,
+html[data-theme="dark"] .mce-window textarea {
+    background: #10151a;
+    border-color: #39434f;
+    color: #d7dde5;
+}
