@@ -68,3 +68,9 @@ body.mce-content-body pre span,
 body.mce-content-body code {
     text-shadow: none !important;
 }
+body.mce-content-body .callout { color: #d7dde5 !important; }
+body.mce-content-body .callout-warning { background: rgba(240,164,58,.14); border-left: 4px solid #f0a43a; }
+body.mce-content-body .callout-danger { background: rgba(217,83,79,.16); border-left: 4px solid #d9534f; }
+body.mce-content-body .callout-info { background: rgba(40,124,211,.16); border-left: 4px solid #287cd3; }
+body.mce-content-body .callout-success { background: rgba(42,189,84,.14); border-left: 4px solid #2abd54; }
+body.mce-content-body .callout .callout-title { color: #ffffff !important; }

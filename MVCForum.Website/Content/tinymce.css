@@ -16,3 +16,14 @@ pre span,
 code {
     text-shadow: none !important;
 }
+.callout { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid #f0a43a; border-radius: 4px; background: rgba(240,164,58,.10); }
+.callout .callout-title { margin: 0 0 6px; font-weight: 700; }
+.callout .callout-title:before { margin-right: 8px; }
+.callout-warning { border-left-color: #f0a43a; }
+.callout-warning .callout-title:before { content: "⚠"; }
+.callout-danger { border-left-color: #d9534f; background: rgba(217,83,79,.10); }
+.callout-danger .callout-title:before { content: "✖"; }
+.callout-info { border-left-color: #287cd3; background: rgba(40,124,211,.08); }
+.callout-info .callout-title:before { content: "ℹ"; }
+.callout-success { border-left-color: #2abd54; background: rgba(42,189,84,.09); }
+.callout-success .callout-title:before { content: "✔"; }

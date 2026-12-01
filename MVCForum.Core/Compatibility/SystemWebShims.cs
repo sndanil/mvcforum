@@ -623,14 +623,14 @@ namespace Microsoft.Security.Application
         /// Классы, которые разрешено сохранять в сообщениях: подсветка кода (language-*),
         /// спойлер, нумерация строк и авто-сворачивание кода.
         /// </summary>
-        private static readonly string[] AllowedClassPrefixes = { "language-", "spoiler", "line-numbers", "code-fold" };
+        private static readonly string[] AllowedClassPrefixes = { "language-", "spoiler", "line-numbers", "code-fold", "callout" };
 
         private static Ganss.Xss.HtmlSanitizer CreateSanitizer()
         {
             var sanitizer = new Ganss.Xss.HtmlSanitizer();
 
             // Блоки кода, спойлеры и таблицы
-            foreach (var tag in new[] { "pre", "code", "kbd", "samp", "details", "summary", "table", "thead", "tbody", "tfoot", "tr", "th", "td" })
+            foreach (var tag in new[] { "pre", "code", "kbd", "samp", "details", "summary", "aside", "table", "thead", "tbody", "tfoot", "tr", "th", "td" })
             {
                 sanitizer.AllowedTags.Add(tag);
             }
