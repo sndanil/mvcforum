@@ -49,7 +49,7 @@ tinymce.addI18n("ru", {
     "Save": "Сохранить",
     "Insert": "Вставить",
     "Formats": "Форматы",
-    "Paragraph": "Абзац",
+    "Paragraph": "¶",
     "Heading 1": "Заголовок 1",
     "Heading 2": "Заголовок 2",
     "Heading 3": "Заголовок 3",

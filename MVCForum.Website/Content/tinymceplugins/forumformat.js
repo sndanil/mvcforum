@@ -1,8 +1,8 @@
 tinymce.PluginManager.add("forumformat", function (editor) {
     // Спойлер: оборачивает выделение в <details class="spoiler">
     editor.addButton("forumspoiler", {
-        text: "Спойлер",
-        tooltip: "Скрыть выделенный текст или картинку под спойлер",
+        icon: "forum-spoiler",
+        tooltip: "Спойлер: скрыть выделенный текст или картинку",
         onclick: function () {
             var content = editor.selection.getContent();
             if (!content) {
@@ -17,7 +17,7 @@ tinymce.PluginManager.add("forumformat", function (editor) {
 
     // Inline-код: оборачивает выделение в <code>
     editor.addButton("forumcode", {
-        text: "Код",
+        icon: "code",
         tooltip: "Оформить выделенный текст как код",
         onclick: function () {
             var content = editor.selection.getContent() || "код";
@@ -42,13 +42,19 @@ tinymce.PluginManager.add("forumformat", function (editor) {
 
     editor.addButton("forumcallout", {
         type: "menubutton",
-        text: "Внимание",
-        tooltip: "Вставить блок-предупреждение",
+        icon: "forum-callout",
+        tooltip: "Внимание: вставить блок-предупреждение",
         menu: [
             { text: "Внимание", onclick: function () { insertCallout("callout-warning", "Внимание"); } },
             { text: "Важно", onclick: function () { insertCallout("callout-danger", "Важно"); } },
             { text: "Информация", onclick: function () { insertCallout("callout-info", "Информация"); } },
             { text: "Совет", onclick: function () { insertCallout("callout-success", "Совет"); } }
         ]
+    });
+    // Исходный код (HTML) — своя иконка, чтобы не путать с inline-кодом
+    editor.addButton("forumsource", {
+        icon: "template",
+        tooltip: "Исходный код (HTML)",
+        cmd: "mceCodeEditor"
     });
 });

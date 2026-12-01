@@ -32,3 +32,40 @@
     padding: 0 6px;
     font-size: 11px;
 }
+/* Свои иконки кнопок: треугольник «!» для врезок и кружок с шевроном для спойлера */
+.mce-ico.mce-i-forum-callout,
+.mce-ico.mce-i-forum-spoiler {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+
+.mce-ico.mce-i-forum-callout {
+    background-image: url("/Content/editor-icons/callout-light.svg");
+}
+
+.mce-ico.mce-i-forum-spoiler {
+    background-image: url("/Content/editor-icons/spoiler-light.svg");
+}
+
+html[data-theme="dark"] .mce-ico.mce-i-forum-callout {
+    background-image: url("/Content/editor-icons/callout-dark.svg");
+}
+
+html[data-theme="dark"] .mce-ico.mce-i-forum-spoiler {
+    background-image: url("/Content/editor-icons/spoiler-dark.svg");
+}
+/* Узкий список форматов: короткие метки ¶ / H1…H6 / PRE */
+.mce-toolbar .mce-btn.mce-listbox {
+    width: 54px !important;
+}
+
+.mce-toolbar .mce-btn.mce-listbox button {
+    width: 100% !important;
+    padding-left: 6px;
+    padding-right: 18px;
+}
+
+.mce-toolbar .mce-btn.mce-listbox.mce-fixed-width span {
+    width: 26px !important;
+}

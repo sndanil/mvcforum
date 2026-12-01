@@ -53,13 +53,14 @@
         tinymce.init({
             selector: "textarea.rte",
             language: 'ru',
+            block_formats: "¶=p;H1=h1;H2=h2;H3=h3;H4=h4;H5=h5;H6=h6;PRE=pre",
             browser_spellcheck: true,
             plugins: [
                 "autosave link image lists hr anchor forumimageinsert",
                 "wordcount visualblocks visualchars code fullscreen media nonbreaking",
                 "codesample table forumformat"
             ],
-            toolbar1: "bold italic underline strikethrough bullist hr | link unlink @(ViewBag.ImageUploadType ?? "image") code blockquote | codesample table | forumspoiler forumcode forumcallout | formatselect",
+            toolbar1: "bold italic underline strikethrough bullist hr | link unlink @(ViewBag.ImageUploadType ?? "image") table | codesample forumcode | blockquote forumspoiler forumcallout formatselect | forumsource",
             extended_valid_elements: "details[class|open],summary[class],aside[class],pre[class|id],code[class],p[class],table[class|style|border|cellpadding|cellspacing],thead[class],tbody[class],tr[class],th[class|colspan|rowspan|style],td[class|colspan|rowspan|style]",
             codesample_languages: [
                 { text: "SQL", value: "sql" },
