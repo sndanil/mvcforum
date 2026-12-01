@@ -657,24 +657,23 @@ html[data-theme="dark"] .postversion {
 html[data-theme="dark"] .gotosolution {
     color: #7fe0a0;
 }
-/* поле добавления меток при создании темы */
-html[data-theme="dark"] .tagsinput,
-html[data-theme="dark"] .tagsinput-add,
-html[data-theme="dark"] .tagsinput input,
-html[data-theme="dark"] input.tagstextarea,
+/* поле добавления меток при создании темы (класс .tagsinput используется и для показа меток в списке тем) */
+html[data-theme="dark"] .topictagholder .tagsinput,
+html[data-theme="dark"] .topictagholder .tagsinput-add,
+html[data-theme="dark"] .topictagholder .tagsinput input,
 html[data-theme="dark"] textarea.tagstextarea {
     background: #232b34 !important;
     border-color: #39434f !important;
     color: #d7dde5 !important;
 }
 
-html[data-theme="dark"] .tagsinput .tag {
+html[data-theme="dark"] .topictagholder .tagsinput .tag {
     background: #2b3542 !important;
     color: #d7dde5 !important;
 }
 
-html[data-theme="dark"] .tagsinput .tag a,
-html[data-theme="dark"] .tagsinput .tag .tag-remove {
+html[data-theme="dark"] .topictagholder .tagsinput .tag a,
+html[data-theme="dark"] .topictagholder .tagsinput .tag .tag-remove {
     color: #8b97a5 !important;
 }
 /* у скина TinyMCE светлая тень у счётчика слов — на тёмном фоне «двоится» */
