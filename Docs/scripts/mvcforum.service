@@ -1,0 +1,18 @@
+[Unit]
+Description=MVCForum (community.kayala-soft.ru)
+Documentation=https://github.com/YodasMyHomeboy/MVCForum
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=mvcforum
+Group=mvcforum
+WorkingDirectory=/opt/mvcforum
+EnvironmentFile=/etc/mvcforum.env
+ExecStart=/opt/mvcforum/MvcForum.Web
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
