@@ -7,45 +7,47 @@
 
 | Файл | О чём |
 |---|---|
-| `Community-Postgres-Migration.md` | перенос форума с Windows/IIS + SQL Server на Linux + PostgreSQL |
-| `Forum-Admin-Case-Fix.md` | регистр путей в админке (ошибка 500 после переезда) |
-| `Forum-Attachments.md` | вложения в сообщениях: расширения, имя файла, подсказка, якорь |
-| `Forum-Callouts.md` | блоки-выноски в редакторе |
-| `Forum-Code-And-Spoilers.md` | вставка кода и спойлеры |
-| `Forum-Dark-Theme.md` | тёмная тема: переключатель, редактор, диалоги |
-| `Forum-Email-Postbox.md` | почта: переход с Яндекс.Почты на Yandex Cloud Postbox |
-| `Forum-Post-Collapse.md` | сворачивание длинных сообщений |
-| `Forum-Post-Highlights.md` | подсветка решения и выделенные сообщения |
-| `Forum-Post-Images.md` | картинки в сообщениях |
-| `Forum-Short-Links.md` | короткие ссылки на последнее сообщение темы |
-| `refresh-test-stand.md` | как обновить локальный тестовый стенд данными с прода |
+| `Community-Postgres-Migration.md` | Перенос форума с SQL Server на PostgreSQL и Linux |
+| `Forum-Dark-Theme.md` | Тёмная тема, редактор, диалоги |
+| `Forum-Post-Collapse.md` | Сворачивание длинных сообщений, флаг «всегда развёрнуто» |
+| `Forum-Post-Highlights.md` | Выделение сообщений (решение / обновление / важно) |
+| `Forum-Code-And-Spoilers.md` | Подсветка кода, блоки кода, спойлеры, тулбар редактора |
+| `Forum-Callouts.md` | Блоки-врезки «Внимание / Важно / Информация / Совет» |
+| `Forum-Post-Images.md` | Вставка картинок, лайтбокс |
+| `Forum-Attachments.md` | Вложения к сообщениям |
+| `Forum-Video.md` | Видео: загрузка (админ) и ссылки YouTube / Rutube / VK |
+| `Forum-Short-Links.md` | Короткие ссылки: транслитерация slug'ов, 301, якоря `#pNNN` |
+| `Forum-Topic-Delete.md` | Удаление темы: причина ошибки и исправление |
+| `Forum-Admin-Case-Fix.md` | Исправление 500 в админке (регистр путей на Linux) |
+| `Forum-Email-Postbox.md` | Почтовый провайдер (Postbox) |
+| `refresh-test-stand.md` | Как обновить локальный стенд |
 
 ## Скрипты (`scripts/`)
+
+Полный список с примерами — в [`scripts/README.md`](scripts/README.md).
 
 | Скрипт | Назначение | Где запускать |
 |---|---|---|
 | `refresh-test-stand.ps1` | дамп с Linux → восстановление в локальный PostgreSQL | Windows |
-| `login-editor-test.ps1` | регистрирует временного админа и печатает cookie для CDP | Windows |
+| `create-test-user.ps1` | создать тестового пользователя напрямую в базе | Windows |
+| `prepare-ui-test.ps1` | создать админа и залогиниться, выдать cookie | Windows |
 | `cdp-screenshot.js` | скриншот страницы под залогиненным пользователем | Windows |
-| `cdp-dialog-screenshot.js` | скриншот с выполнением JS перед снимком | Windows |
 | `cdp-eval.js` | выполнить JS на странице и напечатать результат | Windows |
-| `cdp-hover-check.js` | проверить цвет элемента при наведении | Windows |
-| `check-case-paths.py` | найти пути `~/…` в представлениях, не совпадающие по регистру | Linux |
+| `cdp-eval-file.js` | то же, выражение из файла + скриншот | Windows |
+| `check-case-paths.py` | найти пути, не совпадающие по регистру | Linux |
 | `tail-forum-log.py` | последние строки `LogFile.txt` | Linux |
-| `read-forum-upload-config.py` | показать настройки загрузки файлов | Linux |
-| `update-forum-upload-extensions.py` | обновить список разрешённых расширений | Linux |
-| `check-forum-assets.sh` | пройти по странице и найти битые `src`/`href` | Linux |
-| `check-forum-search.sh` | быстрый тест поиска | Linux |
-| `check-post-collapse.sh` | проверка сворачивания сообщений | Linux |
+| `check-forum-assets.sh` | найти битые `src`/`href` на странице | Linux |
 | `test-forum-pages.sh` | smoke-тест основных страниц | Linux |
+| `test-topic-delete.ps1` | регрессия удаления темы (нет «тем без сообщений») | Windows |
 | `forum-dump-linux.sh` | сделать дамп базы форума | Linux |
 | `mvcforum.service` | unit-файл systemd | Linux |
+| `add-empty-topic-resource.sql` | идемпотентно добавить ресурс `Errors.EmptyTopicContent` | Linux |
 
 ## SQL (`sql/`)
 
 | Файл | Назначение |
 |---|---|
-| `forum-pgtrgm-setup.sql` | расширения `pg_trgm`, `citext` |
+| `forum-pgtrgm-setup.sql` | установка триграммного расширения для поиска |
 | `forum-search-indexes.sql` | индексы полнотекстового поиска |
 
 ## Что важно помнить
@@ -54,3 +56,4 @@
 - Скрипты для Windows используют локальный стенд `http://127.0.0.1:5002`.
 - Тестовые пользователи (`dsh-*`) создаются скриптами и должны удаляться после проверок — в базе должно оставаться 357 пользователей.
 - Секретов в этой папке нет: SMTP-пароль и прочие ключи хранятся только в базе и на сервере.
+- Разовые скрипты и временные выражения после задачи удаляются — в `scripts/` остаются только рабочие инструменты.
