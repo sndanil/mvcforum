@@ -343,7 +343,7 @@ namespace MvcForum.Web.Controllers
                 if (string.IsNullOrWhiteSpace(topicViewModel.Content))
                 {
                     ModelState.AddModelError(string.Empty,
-                        LocalizationService.GetResourceString("Errors.GenericMessage"));
+                        LocalizationService.GetResourceString("Errors.EmptyTopicContent"));
                 }
                 else
                 {

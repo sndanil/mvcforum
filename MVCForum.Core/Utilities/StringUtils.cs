@@ -1022,6 +1022,8 @@ namespace MvcForum.Core.Utilities
         {
             // Doing this to stop the urls having amp from &amp;
             strInput = HttpUtility.HtmlDecode(strInput);
+            // Кириллица -> латиница, чтобы ссылки были читаемыми
+            strInput = Transliterate(strInput);
             // Doing this to stop the urls getting encoded
             var url = RemoveAccents(strInput);
             return StripNonAlphaNumeric(url, replaceWith).ToLower();
