@@ -642,6 +642,15 @@ namespace MvcForum.Web.Controllers
                     var queryString = HttpContext.Request.QueryString.Value ?? string.Empty;
                     return RedirectPermanent(aliasedTopic.NiceUrl + queryString);
                 }
+
+                // Тема удалена (или ещё не создана) — отправляем на главную
+                return RedirectToAction("Index", "Home");
+            }
+
+            // Тема без сообщений осталась после неудачного удаления — тоже на главную
+            if (_postService.GetPostCount(topic.Id) == 0)
+            {
+                return RedirectToAction("Index", "Home");
             }
 
             if (topic != null)

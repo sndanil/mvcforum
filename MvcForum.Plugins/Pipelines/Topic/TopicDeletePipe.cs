@@ -1,4 +1,4 @@
-﻿namespace MvcForum.Plugins.Pipelines.Topic
+namespace MvcForum.Plugins.Pipelines.Topic
 {
     using System;
     using System.Collections.Generic;
@@ -110,6 +110,13 @@
 
                     // Clear last post
                     input.EntityToProcess.LastPost = null;
+                }
+
+                // Алиасы старых slug'ов: без их удаления FK не даст удалить тему
+                var aliases = context.TopicSlugAlias.Where(x => x.Topic.Id == input.EntityToProcess.Id).ToList();
+                foreach (var alias in aliases)
+                {
+                    context.TopicSlugAlias.Remove(alias);
                 }
 
                 // Finally delete the topic

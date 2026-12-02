@@ -314,6 +314,12 @@ namespace MvcForum.Web.ViewModels.Mapping
 
                 var postIds = topicPosts.Select(x => x.Id).ToList();
 
+                // Тема без последнего сообщения (например, осталась после неудачного удаления) — пропускаем
+                if (topic.LastPost == null || topic.User == null)
+                {
+                    continue;
+                }
+
                 viewModels.Add(CreateTopicViewModel(topic, permission, topicPosts, postIds, null, null, null, null, loggedOnUser,
                     settings, topicNotificationService, pollService, votes, favourites));
             }
