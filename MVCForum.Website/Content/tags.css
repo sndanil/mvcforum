@@ -1,0 +1,65 @@
+/* Теги — пилюли: скруглённые концы вместо «ярлыка» с треугольным хвостом.
+   Правила на span.tag не задевают код в постах: у pre span.tag в теме
+   своя, более специфичная нормализация. */
+
+span.tag {
+    display: inline-block;
+    position: relative;
+    height: auto;
+    margin: 0 6px 6px 0;
+    padding: 2px 11px;
+    border-radius: 999px;
+    background-color: #6fa8e3;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+/* Убираем треугольный «хвост» старого ярлыка. */
+
+span.tag:before,
+span.tag:hover:before {
+    display: none;
+    content: none;
+}
+
+span.tag:hover {
+    background-color: #4891dc;
+}
+
+span.tag a,
+span.tag a:visited {
+    display: inline;
+    height: auto;
+    line-height: inherit;
+    color: #fff;
+    text-decoration: none;
+}
+
+span.tag a:hover,
+span.tag a:focus {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* В списке тем метки выравниваем по заголовку: отступ слева остался
+   от треугольного хвоста старого ярлыка. */
+
+.topicrow .tagsinput {
+    padding-left: 0;
+}
+
+/* Счётчик в облаке популярных тегов — тоже пилюля. */
+
+.tagCloud .tag .badge {
+    margin-left: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background-color: #4891dc;
+    font-size: 10px;
+    line-height: 1.5;
+    vertical-align: baseline;
+}
